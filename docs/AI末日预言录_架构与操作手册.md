@@ -1,6 +1,105 @@
 # AI 末日预言录｜架构与操作手册
 
-**版本 2.0　·　2026 年 12 月 20 日　·　面向开发者、资料编辑与复核人员**
+**版本 3.0　·　2026 年 12 月 20 日　·　面向开发者、资料编辑与复核人员**
+
+## 上线速查
+
+- [公开网站](https://hahawanga.github.io/ai-horizon/)　[每日动态](https://hahawanga.github.io/ai-horizon/#daily)　[人物档案](https://hahawanga.github.io/ai-horizon/#people)　[预言复盘](https://hahawanga.github.io/ai-horizon/#review)
+- [MIT 开源仓库](https://github.com/hahawanga/ai-horizon)　[每天更新和发布的运行记录](https://github.com/hahawanga/ai-horizon/actions/workflows/pages.yml)　[包含最近一次采集内容的单文件网页](https://hahawanga.github.io/ai-horizon/offline.html)
+
+### A. 不自备服务器的公开版
+
+GitHub Pages 托管公开文件，GitHub Actions 在临时环境中运行采集、测试和发布。当前公开站无需自行维护常驻主机。默认启用四个公开订阅源。X 和 Reddit 的授权搜索及微博导入仍保留在程序里。公开版没有加载这些平台的私有凭据。浏览器只保存本机投票和收藏，点击铃铛可下载日历文件。跨用户统计、邮箱订阅和自动发送邮件需要第 7 节的服务端。
+
+```mermaid
+flowchart TD
+  A["北京时间每天 08:17"] --> D["运行测试并校验档案"]
+  B["主分支更新或手动运行"] --> D
+  D --> E["采集四个公开源"]
+  E --> F["校验域名、日期和主题"]
+  G["上次缓存的公开链接"] --> F
+  F --> H["每日动态"]
+  I["人工审核后的预言"] --> J["构建站点和离线文件"]
+  H --> J
+  J --> K["发布到 GitHub Pages"]
+```
+
+**首次部署到自己的 GitHub 账号**
+
+1. 在仓库页面点 Fork，使用默认主分支 main。若从压缩包开始，将解压目录中的源码、.github/workflows/pages.yml、dist、data、docs、examples、tests 和 deploy 放到新仓库根目录。不要提交 runtime、数据库、邮箱或 .env 文件。
+2. 在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions。项目页使用子路径，资源保持相对地址。复制项目时可以替换页面里的开源仓库链接。
+3. 在 Actions 中启用该仓库的工作流，选择 Daily archive and Pages，点击 Run workflow，分支选 main。以后推送到 main 会自动测试和发布。
+4. 等待 build 与 deploy 都显示成功，点部署环境给出的地址。对项目仓库通常为 `https://账号.github.io/仓库名/`。初次发布有缓存传播时间，先看运行记录再排查。
+5. 验收首页的预言数与人物标签，打开“每日动态”核对北京时间和来源状态，点击标题查原文。切换浏览器后投票不会跨设备同步。页脚“下载离线版”提供本次发布时的静态快照。
+
+**自动更新的具体范围**
+
+| 数据 | 写入地点 | 更新时间与限制 |
+|---|---|---|
+| 已核验档案 | data/archive.json → dist/archive.js | 在审核人更新公开数据并推送后发布。使用网页投票不会自动改动结论或成功率 |
+| 原文线索 | dist/daily.js | 每次构建读取 OpenAI、Google DeepMind、Sam Altman 和 Simon Willison 的当前订阅页，保留 90 天内、每源最多 10 条链接 |
+| 复核提醒 | archive.py due | 日志列出过期仍未明确判定的预言，过期不会自动算作失败 |
+| 降级缓存 | runtime/daily-public.json | Actions 仅缓存公开元数据，按域名、日期重新校验。缓存可被平台回收，不承担永久档案职责 |
+| 私有候选 | 临时编辑库或自托管编辑库 | 云端运行结束后临时编辑库被释放。需长期留存完整候选时，使用本地或自托管采集库 |
+| 互动数据 | 浏览器本地或独立服务端 | 不进入 Git、Pages、公开缓存或构建产物 |
+
+每日动态以发文标题中的 AI 主题词筛选。标题或摘要命中明确未来时态、预测及期限词时增加“预测线索”标识并优先显示。这属于候选提示，可能误判或漏采。只展示日期、来源、标题、原文链接和线索标记。受限平台的转述、自动摘要、API 原始响应都不会自动成为人物预测。主页的“更新于”是已核验档案的版本日，“每日动态”的采集时间单独显示。
+
+**调整时间与排查**
+
+- 工作流文件为 [.github/workflows/pages.yml](https://github.com/hahawanga/ai-horizon/blob/main/.github/workflows/pages.yml)。`17 0 * * *` 使用 UTC，对应北京时间每天 08:17。主分支推送和人工触发还会各跑一次。采用同一发布组，限制交叠发布。
+- GitHub 的计划任务可能延迟。公开仓库连续 60 天没有活动，定时工作流可能被自动停用。到 Actions 中检查工作流状态，必要时点击 Enable workflow 并手动运行一次。详见 [GitHub 定时触发说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
+- 采集失败时检查 Refresh dated primary sources 的各源结果。RSS / Atom 的瞬时异常等待 3 秒重试一次。常规 HTTP 客户端错误与限流不立即重试。其他来源继续刷新。旧链接在缓存可用时保留到超过显示期限，故障源标为“暂不可用”。可用数和更新时间以页面为准，工作流绿色不保证所有平台均返回内容。
+- 构建失败不会发布失败版本。检查单元测试、数据字段、产物目录清单和 Pages 来源模式。部署权限只授予 deploy 作业。构建作业不保留 Git 写凭据，仅上传 dist。可在 GitHub 上回退有问题的提交后重新构建。
+- 需要修改来源时，同步维护 data/feeds.json、daily.py 的 PUBLIC 域名清单与主题规则。采用新标签名或第三方源时先用样本测试，防止外域链接和非 AI 文章混入。
+
+**怎样把一条动态变成正式预言**
+
+按第 5、6 节在本地导入、批准或修订，确认运行命令时指向目标编辑库。用 `python archive.py export runtime/release.json` 导出。与 data/archive.json 比较，尤其检查是否误用了旧库。把确认的公开数据合入 data/archive.json，更新名录后使用新的临时数据库执行 `python archive.py --db runtime/review-new.db check`，确认没有覆盖他人的新增条目。把种子数据、名录与对应的生成脚本或构建产物提交 main。Actions 每次从仓库档案重建，单独修改 dist/archive.js 会被覆盖。
+
+### B. 自托管互动版的部署步骤
+
+若需要共享票数、留邮箱和发信，可以在自有 Linux 服务器运行完整网站。公开 Pages 版与该服务器彼此独立，浏览器同源请求默认访问当前站点，Pages 不会自动读取另一域名的票数。建议使用单独的 HTTPS 子域名作为互动站入口。以下示例适用于具备 systemd、Python 3.11 以上、Git 和 Nginx 的 Linux 主机。部署前先确认目标主机、备份现有配置，使用没有其他应用占用的端口及目录。
+
+**第一步，安装程序。** 在目标主机上执行。示例假设采用新的安装目录和独立低权限服务账号。若系统的 Python 命令不同，请替换下列解释器名称。
+
+```bash
+sudo git clone https://github.com/hahawanga/ai-horizon.git /opt/ai-horizon
+cd /opt/ai-horizon
+sudo python3.11 -m venv .venv
+sudo .venv/bin/python -m pip install gunicorn
+id ai-horizon >/dev/null 2>&1 || sudo useradd --system --home-dir /var/lib/ai-horizon --shell /sbin/nologin ai-horizon
+sudo install -d -m 0700 -o ai-horizon -g ai-horizon /var/lib/ai-horizon
+sudo install -d -m 0700 /etc/ai-horizon
+sudo -u ai-horizon .venv/bin/python -B -m unittest discover -s tests
+```
+
+**第二步，启动站点和定时采集。** 仓库的 deploy 目录包含四个单元文件。Web 进程仅监听本机 8765，互动数据库和每日数据放在 /var/lib/ai-horizon。采集进程单独写入 public/daily.js，使用独立 feeds.env 读取可选的社交平台授权。它不需要邮件凭据。
+
+```bash
+sudo install -m 0644 deploy/ai-horizon-* /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now ai-horizon-web.service ai-horizon-daily.timer
+sudo systemctl start ai-horizon-daily.service
+sudo systemctl list-timers ai-horizon-daily.timer
+curl -fsS http://127.0.0.1:8765/ -o /dev/null
+curl -fsS http://127.0.0.1:8765/daily.js | head -c 240
+```
+
+**第三步，公开访问。** 为独立子域名配置 DNS 指向目标主机，准备该域名的证书，在对应 HTTPS 虚拟主机中使用第 7.5 节的 Nginx 配置。先执行 `sudo nginx -t`，校验通过再执行 `sudo systemctl reload nginx`。将 /etc/ai-horizon/site.env 中的 PUBLIC_URL 设为实际 HTTPS 根地址并重新启动 Web 服务。通过外部浏览器确认首页、两台设备投票合计、原始链接和定时器正常工作。
+
+**第四步，按需开通邮箱。** 仅需要投票时可跳过。使用 `sudoedit /etc/ai-horizon/site.env` 填写第 7.5 节的 PUBLIC_URL 和 SMTP 变量，每行一个 `键=值`，不写 export。将文件权限设为仅管理员可读，重启 Web 并启动邮件队列。使用真实可控邮箱做确认与退订验收。
+
+```bash
+sudo chmod 600 /etc/ai-horizon/site.env
+sudo systemctl restart ai-horizon-web.service
+sudo systemctl enable --now ai-horizon-mail.service
+sudo journalctl -u ai-horizon-daily.service -n 30 --no-pager
+sudo journalctl -u ai-horizon-mail.service -n 30 --no-pager
+```
+
+**第五步，更新与恢复。** 升级前记录已部署提交，按第 6.4 节的方法备份 /var/lib/ai-horizon 中的 SQLite 文件并限制访问。检出已审核的新提交并运行测试，确认 dist/archive.js 与公开档案同步。单元文件有变化则重新安装并 daemon-reload。重启 Web 和已启用的邮件服务。回滚时使用之前的代码版本，保留互动数据库和退订状态。自托管的候选库和公开代码库分别维护，不能用旧数据库直接覆盖新的已核验档案。服务异常时可继续访问公开 Pages 版。
+
 
 ## 1. 查找发言、复盘预测与订阅提醒
 
@@ -29,7 +128,7 @@
 | 互动 | 相信度与结果判断独立投票，个人历史筛选、日历、邮箱订阅与退订 | 共享票数需运行服务，自动邮件需持续运行通知进程并配置 HTTPS 和 SMTP |
 | 采集 | RSS、Atom、X 近期搜索、Reddit 社区搜索、微博授权 JSON 与通用 JSON 导入 | 仅 RSS 与 Atom 默认启用。社交平台权限和额度需由运营方提供 |
 | 编辑 | SQLite 待审队列、表单、批准、驳回、修订、撤下、到期查询、变更日志 | 单编辑命令行工作流，不含多用户在线后台 |
-| 交付 | 独立 HTML、可部署静态目录、含 WSGI 服务和邮件任务的程序包 | 不自动开通付费接口，不默认安装后台计划任务。线上版本需要单独发布 |
+| 交付 | 独立 HTML、GitHub Pages、含 WSGI 服务和邮件任务的程序包 | 公开版由 GitHub Actions 定时刷新，完整互动版需要部署后端 |
 
 先体验可直接打开独立 HTML。Windows 用户解压程序包后可双击 `启动网站.cmd`，其他系统在项目根目录运行 `python server.py --open`。完整部署方法见第 7 节。
 
@@ -260,11 +359,11 @@ revise 会记录上一版和当前版，ID 与来源不可变。撤下使用 `py
 
 构建时数据库按事务读取，单个文件先写同目录临时文件再替换。网站不依赖外部字体、CDN、跟踪脚本或云数据库。独立 HTML 内联样式、底图、图标与数据，适合离线归档。原文跳转仍需要外网。更新日期反映最近一次公开内容操作，反复执行 build 不会把旧资料伪装成当天新增。
 
-仅提供只读档案和本地投票时，可直接发布 dist 下的六个文件。共享投票与邮件需同时提供第 7 节的接口。压缩包根目录、runtime、编辑数据库、测试样本和凭证不应暴露给 Web 服务器。可将每批输出放在独立版本目录，先验证预览，再切换服务器站点根目录。建议 index.html 和 archive.js 使用协商缓存，避免新版页面混用旧数据。准备对外开放前应复核平台转载规则、过期内容处理与个人信息范围。
+仅提供只读档案和本地投票时，可直接发布 dist 下的七个文件，另可构建 offline.html。共享投票与邮件需同时提供第 7 节的接口。压缩包根目录、runtime、编辑数据库、测试样本和凭证不应暴露给 Web 服务器。可将每批输出放在独立版本目录，先验证预览，再切换服务器站点根目录。建议 index.html 和 archive.js 使用协商缓存，避免新版页面混用旧数据。准备对外开放前应复核平台转载规则、过期内容处理与个人信息范围。
 
-### 6.3 可选的定时采集
+### 6.3 可选的本地候选采集
 
-如运行环境具备外网，可用系统计划任务执行 fetch。以下为 Linux cron 示例，假设站点位于 /opt/ai-horizon，已执行 init，所用 Python 为 3.11 以上。按服务器时区每天 08:15 获取候选。此处只展示配置，没有在本机安装定时任务。
+GitHub Pages 已配置定时更新。以下任务仅用于独立的本地候选库。自托管部署已启用 daily.timer 时无须重复添加。以下为 Linux cron 示例，假设站点位于 /opt/ai-horizon，已执行 init，所用 Python 为 3.11 以上。按服务器时区每天 08:15 获取候选。此处只展示配置，没有在本机安装定时任务。
 
 ```cron
 15 8 * * * cd /opt/ai-horizon && /usr/bin/python3 archive.py fetch >> runtime/fetch.log 2>&1
@@ -278,7 +377,7 @@ Windows 可在任务计划程序选择本机 Python 解释器，参数填 `archi
 |---|---|
 | 返回 2 或部分源超时 | 检查失败来源、网络连通性和订阅地址。其他成功来源已独立提交。稍后重试会按链接去重 |
 | 401、403 | 核对应用授权、令牌有效期和访问范围，恢复前关闭对应源 |
-| 429 | 按平台限额等待，降低抓取频率。当前程序不循环重试 |
+| 429 | 按平台限额等待，降低抓取频率。限流响应不自动重试 |
 | 已抓取但没有新增 | 查看当前页是否存在关键词及是否已入队。按 URL 检查跟踪参数和草稿 |
 | 只有 updated 没有 published | 手工打开正文，找到初次发布时间后再批准 |
 | 原文失效或作者改口 | 追加更正说明、关联新原文。无法确认来源时撤下相关预言，重新构建 |
@@ -455,12 +554,12 @@ python tests/run_live.py
 | 验收项 | 本版验证情况 |
 |---|---|
 | 初始档案校验 | 通过 41 条记录的 ID、来源、时间、关联和证据字段检查 |
-| 19 项 Python 用例 | 覆盖重复导入、候选隔离、事务回滚、无效字段、原链规范化、RSS 与 Atom 解析、三类社交数据解析、单源失败、导出、引用约束、名录、投票、订阅、时间边界、重试、退订和请求校验 |
+| 26 项 Python 用例 | 覆盖重复导入、候选隔离、事务回滚、无效字段、原链规范化、RSS 与 Atom 解析、三类社交数据解析、单源失败、重试、主题、缓存、链接过滤、导出、引用约束、名录、投票、订阅、时间边界、重试、退订和请求校验 |
 | 桌面和窄屏 | 检查 320、360、390、768、1024、1280、1440 像素宽度下的页面横向溢出。目录版和离线版均完成浏览器交互测试 |
-| 采集器联网 | 当前环境的直接订阅拉取未跑通。用样本测试了解析器，社交平台接口未用真实凭据联调 |
+| 采集器联网 | GitHub Actions 已完成四个公开源的在线采集和 Pages 部署。单源可用性会变化。社交平台接口未用真实凭据联调 |
 | 来源复核 | 两个受限 X 原帖与特斯拉视频按间接印证标注。原链和旁证分开，遇到登录限制时可查旁证 |
 | 互动联调 | 两个独立 Chromium 浏览器会话连接同一本机服务，验证改票后合计、邮箱确认、模拟到期、独立复核和退订。邮件由测试回调接收，未向真实用户发信 |
-| 邮件和部署边界 | 未接入真实发信账号，未做公网部署或投递率测试。本地通过不等于线上已运行 |
+| 邮件和部署边界 | GitHub Pages 已发布并验证。Linux 互动版附部署步骤和单元文件，未在指定主机安装。未使用真实 SMTP 账号验证投递 |
 
 ## 9. 后续扩展
 

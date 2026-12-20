@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh AI Horizon at 08:17 China Standard Time
+
+[Timer]
+OnCalendar=*-*-* 00:17:00 UTC
+Persistent=true
+Unit=ai-horizon-daily.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,27 @@
+[Unit]
+Description=AI Horizon mail queue
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ai-horizon
+Group=ai-horizon
+WorkingDirectory=/opt/ai-horizon
+StateDirectory=ai-horizon
+StateDirectoryMode=0700
+Environment=COMMUNITY_DB=/var/lib/ai-horizon/community.db
+Environment=DAILY_FILE=/var/lib/ai-horizon/public/daily.js
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/ai-horizon/site.env
+ExecStart=/opt/ai-horizon/.venv/bin/python server.py worker
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

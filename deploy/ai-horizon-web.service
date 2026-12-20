@@ -1,0 +1,27 @@
+[Unit]
+Description=AI Horizon public site
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ai-horizon
+Group=ai-horizon
+WorkingDirectory=/opt/ai-horizon
+StateDirectory=ai-horizon
+StateDirectoryMode=0700
+Environment=COMMUNITY_DB=/var/lib/ai-horizon/community.db
+Environment=DAILY_FILE=/var/lib/ai-horizon/public/daily.js
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/ai-horizon/site.env
+ExecStart=/opt/ai-horizon/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8765 server:create_app()
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

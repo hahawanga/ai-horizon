@@ -74,8 +74,12 @@ def parse_feed(blob, conf):
                     return v.strip()
             return ''
         # Atom updated is a modification date. Never assume it is a publication date.
-        yield record(url,author,get('published','pubDate','date'),get('title'),
-                     get('summary','description','content','encoded'),conf)
+        try:
+            yield record(url,author,get('published','pubDate','date'),get('title'),
+                         get('summary','description','content','encoded'),conf)
+        except (ValueError,TypeError,OverflowError):
+            # A malformed article must not discard all other dated records in a feed.
+            continue
 
 
 def parse_x(obj, conf):
@@ -118,6 +122,8 @@ def fetch(conf):
     kind=conf['kind']
     headers={'User-Agent':'ForecastArchive/1.0 (curated feed reader)'}
     if kind=='feed':
+        headers['Accept']='application/rss+xml, application/atom+xml, application/xml, text/xml, */*'
+        headers['Accept-Language']='en'
         url=valid_url(conf['url'])
     elif kind=='x':
         headers['Authorization']='Bearer '+os.environ['X_BEARER_TOKEN']

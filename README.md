@@ -1,5 +1,25 @@
 # 奇点档案 · AI 末日预言录
 
+[在线使用](https://hahawanga.github.io/ai-horizon/) · [每日动态](https://hahawanga.github.io/ai-horizon/#daily) · [人物档案](https://hahawanga.github.io/ai-horizon/#people) · [下载当前离线版](https://hahawanga.github.io/ai-horizon/offline.html) · [部署手册](docs/AI末日预言录_架构与操作手册.md)
+
+[![每日采集和发布](https://github.com/hahawanga/ai-horizon/actions/workflows/pages.yml/badge.svg)](https://github.com/hahawanga/ai-horizon/actions/workflows/pages.yml)
+
+## 每天自动更新
+
+GitHub Actions 计划于北京时间每天 08:17 执行，主分支更新或手动运行也会触发。公开站由 GitHub Pages 托管，无需自行维护服务器。采集 OpenAI、Google DeepMind、Sam Altman 和 Simon Willison 四个公开源，展示近 90 天的相关原文标题和链接。有预测措辞的文章优先。某个源暂时不可用时会显示状态，并尽量保留公开缓存中的近期链接。平台调度可能延迟，连续 60 天无仓库活动时需检查定时工作流是否被停用。
+
+“每日动态”在构建时刷新，人工核验记录的发布日期单独显示。自动采集不直接修改人物成功率。X、Reddit 的授权搜索和微博导入可在独立运行环境中配置，公开站不包含平台密钥。
+
+| 方式 | 可用功能 |
+|---|---|
+| GitHub Pages、独立 HTML | 原始发言、复盘、人物标签、当前浏览器投票与收藏、日历提醒 |
+| Python 服务 | 共享票数和个人复核，配置 HTTPS 与 SMTP 后可确认订阅并自动发信 |
+
+自行发布时，Fork 项目，在 Settings → Pages 把 Source 设为 GitHub Actions，在 Actions 启用工作流并点击 Run workflow。要部署互动版，按手册开篇 B 节安装 deploy 目录下的 systemd 服务。代码采用 [MIT 许可证](LICENSE)，第三方材料见 [资料说明](NOTICE.md)。
+
+## 档案范围
+
+
 这个项目把公开原始资料和可独立核查的预言分开保存。本版包含 30 份资料、41 条预言、16 位科技人物及 6 个机构或联合署名。浏览时无需 Python、数据库服务或 API 密钥。想继续维护档案时，使用 Python 3.11 或更新版本，采集与出站均只依赖标准库。
 
 ## 打开网站
@@ -59,7 +79,7 @@ python archive.py fetch
 python archive.py pending
 ```
 
-默认尝试四个公开订阅源。某个源超时会继续处理其他源，最终返回 2。X 和 Reddit 默认关闭，微博可导入授权导出的 statuses JSON。设置方式见架构文档。无网络时可按 `examples/inbox.json` 准备资料，用 `python archive.py import 文件名.json` 导入。
+fetch 默认尝试四个公开订阅源，候选留在本机。需要生成“每日动态”时运行 `python daily.py`。某个源超时会继续处理其他源，最终返回 2。X 和 Reddit 默认关闭，微博可导入授权导出的 statuses JSON。设置方式见架构文档。无网络时可按 `examples/inbox.json` 准备资料，用 `python archive.py import 文件名.json` 导入。
 
 审核时用真实候选编号替换下面的 7。打开原文后用 UTF-8 编辑器补全表单，选择“批准”或“拒绝”其中一条命令。
 
@@ -81,6 +101,9 @@ python archive.py export runtime/release.json
 
 | 路径 | 用途 |
 |---|---|
+| daily.py | 定时刷新原文链接、日期、来源状态和公开缓存 |
+| .github/workflows/pages.yml | 云端测试、采集和公开发布 |
+| deploy/ | 自托管 Web、采集定时器和邮件任务 |
 | dist/ | 可直接打开的中文版网站 |
 | data/archive.json | 初始公开档案，按来源和预言拆分 |
 | data/experts.json | 发言人名录、身份与搜索别名 |

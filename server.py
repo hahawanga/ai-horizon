@@ -289,7 +289,12 @@ class Community:
                 body=json.dumps(result,ensure_ascii=False).encode()
             elif method=='GET' and (path=='/' or path[1:] in STATIC):
                 key=path[1:] or 'index.html'
-                body=(DIST/key).read_bytes()
+                resource=DIST/key
+                if key=='daily.js' and os.getenv('DAILY_FILE'):
+                    published=Path(os.environ['DAILY_FILE'])
+                    if published.is_file():
+                        resource=published
+                body=resource.read_bytes()
                 mime=STATIC[key]
             else:
                 status='404 Not Found'

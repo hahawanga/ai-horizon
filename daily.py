@@ -3,6 +3,8 @@ import argparse
 import datetime as dt
 import json
 import re
+import time
+from urllib.error import HTTPError
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -48,7 +50,21 @@ def recover(path):
             return obj
     return {'items':[]}
 
-def refresh(db, feeds, folder, history, now=None, getter=fetch):
+def get_batch(conf, getter, wait):
+    for attempt in range(2):
+        try:
+            batch=list(getter(conf))
+            if conf['kind']=='feed' and not batch:
+                raise ValueError('empty feed')
+            return batch
+        except Exception as exc:
+            if (attempt or conf['kind']!='feed' or
+                (isinstance(exc,HTTPError) and exc.code<500 and exc.code!=408)):
+                raise
+            print(conf['origin'],'retry after',type(exc).__name__,flush=True)
+            wait(3)
+
+def refresh(db, feeds, folder, history, now=None, getter=fetch, wait=time.sleep):
     now=(now or dt.datetime.now(ZONE)).astimezone(ZONE)
     day=now.date()
     old=recover(history)
@@ -68,9 +84,7 @@ def refresh(db, feeds, folder, history, now=None, getter=fetch):
         name=conf['origin']
         public=conf['kind']=='feed' and name in allowed
         try:
-            batch=list(getter(conf))
-            if public and not batch:
-                raise ValueError('empty feed')
+            batch=get_batch(conf,getter,wait)
             good=[]
             for item in batch:
                 try: canonical(item['url'])
@@ -88,6 +102,8 @@ def refresh(db, feeds, folder, history, now=None, getter=fetch):
             print(name,'read',len(good),'new candidates',n,flush=True)
         except Exception as exc:
             if public:status.append({'origin':name,'ok':False})
+            if type(exc)==ValueError and str(exc) in ('empty feed','no valid links','响应超限','响应不是 RSS 或 Atom','仅接受限定大小、无 DTD 的常规 XML'):
+                print(name,'feed check:',str(exc),flush=True)
             print(name,'unavailable',type(exc).__name__,getattr(exc,'code',''),flush=True)
     # Only include public metadata, no raw excerpts, unreviewed opinions or private queues.
     out=[]

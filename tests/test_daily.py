@@ -27,7 +27,7 @@ class DailyTests(unittest.TestCase):
             if rows is None:raise TimeoutError()
             return rows
         with patch('builtins.print'):
-            return daily.refresh(self.db,[self.feed],self.out,self.history,self.now,source)
+            return daily.refresh(self.db,[self.feed],self.out,self.history,self.now,source,wait=lambda _:None)
     def test_separate_private_material_and_deduplication(self):
         before=archive.snapshot(self.db)
         result=self.run_job([self.row,self.row])
@@ -54,6 +54,13 @@ class DailyTests(unittest.TestCase):
                dict(published='2099-01-01'),dict(document='</script><script>alert(1)'),
                dict(url='https://openai.com.fake.example.org/'),dict(published='2025-01-01')]]
         self.assertEqual(self.run_job(rows)['items'],[])
+    def test_retry(self):
+        with patch('builtins.print'),patch('daily.fetch',side_effect=[TimeoutError(),[self.row]]) as getter:
+            waits=[]
+            response=daily.get_batch(self.feed,getter,waits.append)
+            self.assertEqual(response,[self.row])
+            self.assertEqual(waits,[3])
+
     def test_topic_and_priority(self):
         regular=dict(self.row,url='https://openai.com/index/newer',document='AI research',published='2026-12-20')
         other=dict(self.row,url='https://openai.com/index/off',document='Dataset calendar',excerpt='AI will change')

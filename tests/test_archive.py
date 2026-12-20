@@ -101,6 +101,12 @@ class Pipeline(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(c.parse_feed(b'<!DOCTYPE f><feed/>',conf))
 
+    def test_malformed_item_isolated(self):
+        conf={'origin':'test','channel':'个人博客','url':'https://example.org/feed'}
+        xml=b'<rss><channel><item><link>https://example.org/fail</link><pubDate>wrong</pubDate></item><item><link>https://example.org/pass</link><pubDate>2026-12-18</pubDate></item></channel></rss>'
+        rows=list(c.parse_feed(xml,conf))
+        self.assertEqual([r['url'] for r in rows],['https://example.org/pass'])
+
     def test_social(self):
         x={'data':[dict(author_id='1',id='12',text='AGI 2027',created_at='2025-02-02T00:00:00Z')],
            'includes':{'users':[{'id':'1','username':'test'}]}}

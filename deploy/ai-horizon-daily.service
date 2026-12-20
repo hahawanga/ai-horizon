@@ -1,0 +1,22 @@
+[Unit]
+Description=AI Horizon daily collection
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ai-horizon
+Group=ai-horizon
+WorkingDirectory=/opt/ai-horizon
+StateDirectory=ai-horizon
+StateDirectoryMode=0700
+Environment=COMMUNITY_DB=/var/lib/ai-horizon/community.db
+Environment=DAILY_FILE=/var/lib/ai-horizon/public/daily.js
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/ai-horizon/feeds.env
+ExecStart=/opt/ai-horizon/.venv/bin/python daily.py --output /var/lib/ai-horizon/public --history /var/lib/ai-horizon/daily-public.json --db /var/lib/ai-horizon/editor.db
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077

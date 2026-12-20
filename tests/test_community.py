@@ -126,6 +126,10 @@ class CommunityTests(unittest.TestCase):
             result=b''.join(self.app(env,lambda status,headers:statuses.append(status)))
             return int(statuses[0][:3]),result
         self.assertEqual(send('/')[0],200)
+        with patch.dict(os.environ,{'DAILY_FILE':str(self.path.with_suffix('.js'))}):
+            self.assertEqual(send('/daily.js')[0],200)
+            self.path.with_suffix('.js').write_text('window.DAILY={};','utf8')
+            self.assertEqual(send('/daily.js'),(200,b'window.DAILY={};'))
         for path in ['/runtime/community.db','/.env','/../server.py','/api/community']:
             self.assertEqual(send(path)[0],404)
         for origin,header in [('https://other.example','1'),(self.site,'')]:

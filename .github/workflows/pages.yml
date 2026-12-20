@@ -39,6 +39,7 @@ jobs:
         run: |
           python daily.py
           python archive.py due
+          python -c "import json; from pathlib import Path; data=json.loads(Path('runtime/daily-public.json').read_text()); print('Public article links',len(data['items']),'possible forecasts',sum(x['forecast'] for x in data['items']))"
           python -c "from pathlib import Path; assert {p.name for p in Path('dist').iterdir()} == {'daily.js','index.html','archive.js','app.js','mark.svg','style.css','eclipse.webp'}"
           python archive.py build --html dist/offline.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
