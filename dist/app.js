@@ -97,12 +97,12 @@ function dailyView(){
  const format=v=>esc((v||'').slice(0,16).replace('T',' '));
  const meta=d.checked?'最近采集 '+format(d.checked)+'（北京时间） · '+count+' / '+d.sources.length+' 个公开源可用':'本地快照 · 联网采集后展示最近更新';
  const stale=d.checked&&!count?'<p class="stale">此次没有成功获取数据。'+(d.lastSuccess?'上次成功采集于 '+format(d.lastSuccess)+'。':'')+'</p>':'';
- $('intro').innerHTML='<div class="dayHeader"><h1>每日动态</h1>'+external('https://github.com/hahawanga/ai-horizon','开源项目')+'</div><p>每天北京时间 08:00 计划更新，保留近 90 天的官方与技术作者文章。此处列出原文线索，核验后再计入预言库。</p>'+
+ $('intro').innerHTML='<div class="dayHeader"><h1>每日动态</h1>'+external('https://github.com/hahawanga/ai-horizon','开源项目')+'</div><p>每天北京时间 08:17 计划更新。近 90 天的原文中，含预测措辞的文章优先列出。线索经人工核验后才计入预言库。</p>'+
  '<p class="dayMeta">'+meta+'</p>'+stale+'<div class="dayBar"><button class="active" data-feed="">全部来源</button>'+
  d.sources.map(s=>'<button data-feed="'+esc(s.origin)+'">'+esc(s.origin)+(s.ok?'':' · 暂不可用')+'</button>').join('')+'</div><div id="newsList"></div>';
  const run=origin=>{
   const rows=d.items.filter(item=>!origin||item.origin===origin);
-  $('newsList').innerHTML=rows.length?rows.map(item=>'<article class="newsItem"><time>'+esc(item.published)+'</time><b>'+esc(item.origin)+'</b>'+external(item.url,item.title)+'</article>').join(''):
+  $('newsList').innerHTML=rows.length?rows.map(item=>'<article class="newsItem"><time>'+esc(item.published)+'</time><b>'+esc(item.origin)+(item.forecast?'<span class="forecastMark">预测线索</span>':'')+'</b>'+external(item.url,item.title)+'</article>').join(''):
    '<div class="empty"><h2>暂无近期原文</h2><p>可先查看经过核验的预测和来源。</p><button class="border" data-page="archive">查看预言库</button></div>';
   document.querySelectorAll('[data-feed]').forEach(el=>{el.classList.toggle('active',el.dataset.feed===origin);el.setAttribute('aria-pressed',String(el.dataset.feed===origin))});
  };
@@ -210,7 +210,10 @@ document.addEventListener('submit',async e=>{
 });
 function route(){
  const [,act,key]=location.hash.match(/^#(confirm|unsubscribe|claim)\/([a-zA-Z0-9_-]+)$/)||[];
- if(!act)return;
+ if(!act){
+  if(['#daily','#people','#review','#archive'].includes(location.hash))go(location.hash.slice(1));
+  return
+ }
  if(act==='claim'){if(byId(key))show(key);else toast('未找到对应预言');return}
  const title=act==='confirm'?'确认订阅到期提醒':'取消本条预言的订阅';
  openModal('<div class="meta"><span class="kicker">AI FORECAST ARCHIVE</span>'+closeButton+'</div><h2 id="detailTitle">'+title+'</h2><p id="tokenMsg">'+(act==='confirm'?'确认后，我们将在预测到期时发送原始发言、你到期前的选择和核验进展。':'确认后删除该条订阅中的邮箱，不再发送本条提醒。')+'</p><button class="primary" id="tokenAction">'+title+'</button>');
@@ -380,7 +383,7 @@ function exportData(){
  const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='AI预言-'+asOf+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
-dialog.addEventListener('close',()=>{if(dialog.open)return;if(location.hash&&live)history.replaceState(null,'',location.pathname+location.search);active='';document.body.classList.remove('locked')});
+dialog.addEventListener('close',()=>{if(dialog.open)return;if(/^#(claim|confirm|unsubscribe)\//.test(location.hash)&&live)history.replaceState(null,'',location.pathname+location.search);active='';document.body.classList.remove('locked')});
 document.addEventListener('click',e=>{
  if(e.target===dialog){dialog.close();return}
  const b=e.target.closest('button,#brand');if(!b)return;
@@ -393,7 +396,13 @@ document.addEventListener('click',e=>{
  if(b.id==='rules')return method();
  if(a.open)return show(a.open);
  if(a.save)return toggle(a.save);
- if(a.page||b.id==='brand'){e.preventDefault();go(a.page||'archive');return}
+ if(a.page||b.id==='brand'){
+  e.preventDefault();const dest=a.page||'archive';go(dest);
+  if(!location.hash.startsWith('#confirm/')&&!location.hash.startsWith('#unsubscribe/')){
+   try{history.replaceState(null,'',location.pathname+location.search+(['daily','people','review'].includes(dest)?'#'+dest:''))}catch{}
+  }
+  return
+ }
  if(a.topic){topic=a.topic;visible=12;render();return}
  if(a.mode){mode=a.mode;render();return}
  if(a.clear!==undefined){
@@ -414,5 +423,6 @@ document.addEventListener('click',e=>{
 for(const id of [...controls,'order','query'])$(id).addEventListener(id==='query'?'input':'change',()=>{visible=12;render()});
 document.addEventListener('keydown',e=>{if(page!=='daily'&&e.key==='/'&&!dialog.open&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();(page==='people'?$('findPerson'):$('query')).focus()}});
 go('archive');
+if(location.hostname.endsWith('.github.io')&&!location.pathname.endsWith('offline.html'))$('backtop').insertAdjacentHTML('beforebegin','<a href="./offline.html" download="AI末日预言录.html">下载离线版</a>');
 loadCommunity();
 document.querySelector('#facts > span:last-child').dataset.short=asOf.replaceAll('-', '.');

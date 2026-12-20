@@ -301,3 +301,5 @@ nav button{flex-shrink:0}
 footer{flex-wrap:wrap;gap:12px}
 @media(min-width:1001px){.head{gap:clamp(15px,2.4vw,42px)}nav{gap:clamp(14px,1.6vw,25px)}}
 @media(max-width:800px){.newsItem{grid-template-columns:110px auto;gap:8px 14px}.newsItem a{grid-column:1/-1}.dayHeader{gap:8px}.dayHeader a{font-size:.88rem}}
+
+.forecastMark{display:block;color:var(--accent);font-size:.825rem;margin-top:4px;font-weight:500}

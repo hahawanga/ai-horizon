@@ -14,7 +14,12 @@ PUBLIC = {'OpenAI':{'openai.com','www.openai.com'},
           'Google DeepMind':{'deepmind.google','blog.google'},
           'Sam Altman':{'blog.samaltman.com'},
           'Simon Willison':{'simonwillison.net'}}
-AI = re.compile(r'\b(ai|agi|llms?|gpt|claude|gemini|openai|agents?|codex|anthropic|chatgpt|models?|inference|reasoning|intelligence)\b|人工智能|大模型|智能体',re.I)
+AI = re.compile(r'\b(ai|agi|llms?|gpt|claude|gemini|openai|agents?|codex|anthropic|chatgpt|'
+                r'models?|inference|reasoning|intelligence|robotics|alphafold|lyria|'
+                r'transcription|machine learning|deep learning|nano banana)\b|人工智能|大模型|智能体',re.I)
+FORECAST = re.compile(r'\b(predict(?:s|ions?|ed)?|forecasts?|by (?:the year )?20\d\d|'
+                      r'next (?:\w+ )?(?:decade|years?)|future of|(?:ai|agents?|models?) will|'
+                      r'within (?:\w+ )?years?)\b|未来|预测|到20\d\d年',re.I)
 MAX_DAYS = 90
 
 def public_link(row, source, day):
@@ -29,9 +34,10 @@ def public_link(row, source, day):
         title=' '.join(row['document'].split())[:200]
         if not title or any(c in title for c in '<>'):
             return None
-        if source in {'Simon Willison','Sam Altman'} and not AI.search(title+' '+row.get('excerpt','')):
+        if not AI.search(title) or title.lower().startswith('quoting '):
             return None
-        return {'origin':source,'published':day_published.isoformat(),'title':title,'url':url}
+        potential=bool(FORECAST.search(title+' '+row.get('excerpt','')))
+        return {'origin':source,'published':day_published.isoformat(),'title':title,'url':url,'forecast':potential}
     except (TypeError,ValueError,AttributeError,KeyError):
         return None
 
@@ -50,8 +56,10 @@ def refresh(db, feeds, folder, history, now=None, getter=fetch):
     allowed={s['origin'] for s in feeds if s.get('enabled',True) and s['kind']=='feed' and s['origin'] in PUBLIC}
     for item in old['items']:
         if not isinstance(item,dict) or item.get('origin') not in allowed:continue
-        row=public_link(dict(document=item.get('title',''),published=item.get('published'),url=item.get('url'),excerpt='AI'),item['origin'],day)
-        if row: rows[row['url']]=row
+        row=public_link(dict(document=item.get('title',''),published=item.get('published'),url=item.get('url'),excerpt=''),item['origin'],day)
+        if row:
+            row['forecast']=item.get('forecast') is True
+            rows[row['url']]=row
     status=[]
     success=0
     new_count=0
@@ -84,11 +92,11 @@ def refresh(db, feeds, folder, history, now=None, getter=fetch):
     # Only include public metadata, no raw excerpts, unreviewed opinions or private queues.
     out=[]
     for name in sorted(allowed):
-        current=sorted((x for x in rows.values() if x['origin']==name),key=lambda r:r['published'],reverse=True)
+        current=sorted((x for x in rows.values() if x['origin']==name),key=lambda r:(r['forecast'],r['published']),reverse=True)
         out.extend(current[:10])
     stamp=now.isoformat(timespec='minutes')
     result={'checked':stamp,'lastSuccess':stamp if success else old.get('lastSuccess',''),
-            'sources':status,'items':sorted(out,key=lambda r:r['published'],reverse=True)}
+            'sources':status,'items':sorted(out,key=lambda r:(r['forecast'],r['published']),reverse=True)}
     archive.snapshot(db)
     archive.write(history,archive.dump(result))
     archive.write(folder/'daily.js','window.DAILY='+archive.dump(result).replace('<',r'\u003c')+';\n')

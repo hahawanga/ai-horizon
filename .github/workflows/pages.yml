@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '17 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
       - name: Test the public archive
@@ -30,17 +30,18 @@ jobs:
           python archive.py check
           python archive.py build
       - name: Restore recent public links
-        uses: actions/cache@v5
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: runtime/daily-public.json
-          key: links-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: links-v1-
+          key: links-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: links-v2-
       - name: Refresh dated primary sources
         run: |
           python daily.py
           python archive.py due
           python -c "from pathlib import Path; assert {p.name for p in Path('dist').iterdir()} == {'daily.js','index.html','archive.js','app.js','mark.svg','style.css','eclipse.webp'}"
-      - uses: actions/upload-pages-artifact@v4
+          python archive.py build --html dist/offline.html
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
   deploy:
@@ -56,4 +57,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
