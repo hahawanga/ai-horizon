@@ -1,0 +1,1175 @@
+{
+  "asOf": "2026-12-20",
+  "sources": {
+    "race": {
+      "author": "Daniel Kokotajlo 等",
+      "origin": "AI Futures Project",
+      "channel": "研究机构",
+      "published": "2025-04-03",
+      "document": "AI 2027 · Race",
+      "url": "https://ai-2027.com/race",
+      "note": "Daniel Kokotajlo、Scott Alexander、Thomas Larsen、Eli Lifland、Romeo Dean 合著。两条结局共用主报告发布日期。"
+    },
+    "slow": {
+      "author": "Daniel Kokotajlo 等",
+      "origin": "AI Futures Project",
+      "channel": "研究机构",
+      "published": "2025-04-03",
+      "document": "AI 2027 · Slowdown",
+      "url": "https://ai-2027.com/slowdown",
+      "note": "与 Race 共用主报告日期。推演在 2027 年分岔，结局取决于当时的选择。"
+    },
+    "jobs": {
+      "author": "Dario Amodei",
+      "origin": "Anthropic · Axios 专访",
+      "channel": "原始访谈",
+      "published": "2025-05-28",
+      "document": "Behind the Curtain: A white-collar bloodbath",
+      "url": "https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic",
+      "note": "日期为 Axios 刊发日期。Amodei 在 2026 年 1 月的个人文章中回顾了这次预警。",
+      "support": "https://darioamodei.com/essay/the-adolescence-of-technology"
+    },
+    "sam": {
+      "author": "Sam Altman",
+      "origin": "OpenAI · 个人博客",
+      "channel": "个人博客",
+      "published": "2025-06-10",
+      "document": "The Gentle Singularity",
+      "url": "https://blog.samaltman.com/the-gentle-singularity",
+      "support": "https://blog.samaltman.com/archive",
+      "note": "发布日期见作者博客归档，文中为个人判断。"
+    },
+    "reflect": {
+      "author": "Sam Altman",
+      "origin": "OpenAI · 个人博客",
+      "channel": "个人博客",
+      "published": "2025-01-06",
+      "document": "Reflections",
+      "url": "https://blog.samaltman.com/reflections",
+      "support": "https://blog.samaltman.com/archive",
+      "note": "采用博客归档显示的发布日期。"
+    },
+    "elon": {
+      "author": "Elon Musk",
+      "origin": "@elonmusk",
+      "channel": "X",
+      "published": "2024-03-13",
+      "document": "回复关于 Ray Kurzweil 时间表的视频片段",
+      "url": "https://x.com/elonmusk/status/1767738797276451090",
+      "indirect": true,
+      "support": "https://www.businesstoday.in/tech-today/story/ai-will-be-smarter-than-entire-humanity-by-2029-says-elon-musk-while-responding-to-a-joe-rogan-podcast-clip-421287-2024-03-13",
+      "note": "X 访问受限。对照 Business Today 当日嵌入的原帖引文，时间由帖文 ID 解码。",
+      "time": "02:25:46 UTC"
+    },
+    "karp": {
+      "author": "Andrej Karpathy",
+      "origin": "@karpathy",
+      "channel": "X",
+      "published": "2025-01-23",
+      "document": "关于 Operator 和智能体成熟时间的长帖",
+      "url": "https://x.com/karpathy/status/1882544526033924438",
+      "indirect": true,
+      "support": "https://viewbrand.net/reports/x/33836629/karpathy",
+      "note": "X 访问受限。核对 ViewBrand 收录的全文及原帖回链，时间由帖文 ID 解码。北京时间为次日。",
+      "time": "21:42:45 UTC"
+    },
+    "open": {
+      "author": "Jan Leike、Ilya Sutskever",
+      "origin": "OpenAI · 超级对齐团队",
+      "channel": "前沿实验室",
+      "published": "2023-07-05",
+      "document": "Introducing Superalignment",
+      "url": "https://openai.com/index/introducing-superalignment/"
+    },
+    "anth": {
+      "author": "Anthropic",
+      "origin": "Anthropic 研究团队",
+      "channel": "前沿实验室",
+      "published": "2023-03-08",
+      "document": "Core Views on AI Safety",
+      "url": "https://www.anthropic.com/news/core-views-on-ai-safety"
+    },
+    "deep": {
+      "author": "Anca Dragan 等",
+      "origin": "Google DeepMind",
+      "channel": "前沿实验室",
+      "published": "2025-04-02",
+      "document": "Taking a responsible path to AGI",
+      "url": "https://deepmind.google/blog/taking-a-responsible-path-to-agi/",
+      "note": "由 Anca Dragan、Rohin Shah、Four Flynn 和 Shane Legg 联合署名。"
+    },
+    "lee": {
+      "author": "李开复",
+      "origin": "正和岛标准 · 专访",
+      "channel": "微博",
+      "published": "2025-08-15",
+      "document": "对话李开复：AI 无法打败的，只有它",
+      "url": "https://weibo.com/ttarticle/p/show?id=2309405199953533731150",
+      "note": "采访方在微博刊发的原始问答。"
+    },
+    "baidu": {
+      "author": "李彦宏",
+      "origin": "百度",
+      "channel": "互联网公司",
+      "published": "2024-06-18",
+      "document": "李彦宏谈智能体生态",
+      "url": "https://home.baidu.com/home/index/news_detail/id/17997",
+      "note": "百度官网刊发的活动发言报道。"
+    },
+    "jassy": {
+      "author": "Andy Jassy",
+      "origin": "Amazon",
+      "channel": "互联网公司",
+      "published": "2025-06-17",
+      "document": "Update from Amazon CEO Andy Jassy on Generative AI",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-on-generative-ai",
+      "note": "公司人力规划展望，单独记录进展。"
+    },
+    "ali": {
+      "author": "吴泳铭",
+      "origin": "阿里巴巴集团",
+      "channel": "互联网公司",
+      "published": "2026-09-25",
+      "document": "阿里云 2026 云栖大会 · 全栈 AI 路线图",
+      "url": "https://www.alibabagroup.com/zh-CN/document-2041268239081668608",
+      "note": "这是企业规划目标，仅供追踪，不进入个人预测成功率。"
+    },
+    "dario": {
+      "author": "Dario Amodei",
+      "origin": "Anthropic · 个人文章",
+      "channel": "个人博客",
+      "published": "2026-01",
+      "document": "The Adolescence of Technology",
+      "url": "https://darioamodei.com/essay/the-adolescence-of-technology",
+      "note": "作者页仅标到月份。保留原文时间精度。"
+    },
+    "grace": {
+      "author": "Katja Grace 等",
+      "origin": "2,778 位 AI 研究者调查",
+      "channel": "研究机构",
+      "published": "2024-01-05",
+      "document": "Thousands of AI Authors on the Future of AI · v1",
+      "url": "https://arxiv.org/abs/2401.02843v1",
+      "time": "14:53:09 UTC",
+      "note": "采用 arXiv 首版提交时间与首版摘要。不同问题的样本和定义存在差异。"
+    },
+    "metr": {
+      "author": "METR",
+      "origin": "模型能力评估团队",
+      "channel": "研究机构",
+      "published": "2025-03-19",
+      "document": "Measuring AI Ability to Complete Long Software Tasks",
+      "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/"
+    },
+    "bill": {
+      "author": "Bill Gates",
+      "origin": "Gates Notes",
+      "channel": "个人博客",
+      "published": "2023-11-09",
+      "document": "AI is about to completely change how you use computers",
+      "url": "https://www.gatesnotes.com/AI-agents"
+    },
+    "simon": {
+      "author": "Simon Willison",
+      "origin": "技术博客 · Oxide and Friends",
+      "channel": "个人博客",
+      "published": "2026-01-08",
+      "document": "LLM predictions for 2026",
+      "url": "https://simonwillison.net/2026/Jan/8/llm-predictions-for-2026/",
+      "note": "日期为本人整理发布的文字版，文内附播客时间码。"
+    },
+    "will": {
+      "author": "Simon Willison",
+      "origin": "技术博客 · Oxide and Friends",
+      "channel": "个人博客",
+      "published": "2025-01-10",
+      "document": "My AI/LLM predictions for the next 1, 3 and 6 years",
+      "url": "https://simonwillison.net/2025/Jan/10/ai-predictions/",
+      "note": "日期为本人发布的播客文字扩展版。"
+    },
+    "demis": {
+      "author": "Demis Hassabis",
+      "origin": "Google DeepMind · CBS 60 Minutes",
+      "channel": "原始访谈",
+      "published": "2025-04-20",
+      "document": "Demis Hassabis on the future of artificial intelligence",
+      "url": "https://www.cbsnews.com/news/artificial-intelligence-google-deepmind-ceo-demis-hassabis-60-minutes-transcript/",
+      "note": "CBS 标明原报道首发于 2025 年 4 月 20 日，文字版于 8 月 3 日更新。时间索引按首发日。"
+    },
+    "lecun": {
+      "author": "Yann LeCun",
+      "origin": "Meta AI · Lex Fridman 播客",
+      "channel": "原始访谈",
+      "published": "2024-03-07",
+      "document": "Lex Fridman Podcast #416 · Limits of LLMs, AGI & the Future of AI",
+      "url": "https://lexfridman.com/yann-lecun-3-transcript/",
+      "support": "https://lexfridman.com/?p=5817"
+    },
+    "geoff": {
+      "author": "Geoffrey Hinton",
+      "origin": "多伦多大学 · CBS 60 Minutes",
+      "channel": "原始访谈",
+      "published": "2023-10-08",
+      "document": "Geoffrey Hinton on the promise and risks of advanced AI",
+      "url": "https://www.cbsnews.com/news/geoffrey-hinton-ai-dangers-60-minutes-transcript/",
+      "note": "CBS 注明原采访报道首发于 2023 年 10 月 8 日，2024 年 6 月 16 日更新。"
+    },
+    "yos": {
+      "author": "Yoshua Bengio",
+      "origin": "Mila · 个人文章",
+      "channel": "个人博客",
+      "published": "2023-06-24",
+      "document": "FAQ on Catastrophic AI Risks",
+      "url": "https://yoshuabengio.org/en/blog/faq-catastrophic-ai-risks"
+    },
+    "zhang": {
+      "author": "张亚勤",
+      "origin": "清华大学智能产业研究院 · 央视专访",
+      "channel": "原始访谈",
+      "published": "2026-03-25",
+      "document": "博鳌面对面 · 透过博鳌 25 载，看到人工智能的未来",
+      "url": "https://www.svm.tsinghua.edu.cn/essay/9/2148.html",
+      "note": "清华大学所载访谈全文，日期取编者按标明的央视原报道发布日期。"
+    },
+    "cfr": {
+      "author": "Dario Amodei",
+      "origin": "Anthropic · 美国外交关系协会",
+      "channel": "原始访谈",
+      "published": "2025-03-10",
+      "document": "CEO Speaker Series With Dario Amodei of Anthropic",
+      "url": "https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic"
+    },
+    "sam-ama": {
+      "author": "Sam Altman",
+      "origin": "OpenAI · u/samaltman",
+      "channel": "Reddit",
+      "published": "2024-10-31",
+      "document": "OpenAI 官方 AMA · GPT-5 发布时间",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1ggixzy/comment/luq96qs/",
+      "support": "https://www.hpcwire.com/aiwire/2024/10/31/sam-altman-says-no-gpt-5-this-year-in-reddit-ama/",
+      "note": "参与者身份由 u/OpenAI 在主帖列出，日期按美国当地活动日。"
+    },
+    "bench": {
+      "author": "Sam Altman",
+      "origin": "OpenAI · u/samaltman",
+      "channel": "Reddit",
+      "published": "2024-10-31",
+      "document": "OpenAI 官方 AMA · 2025 年的大胆预测",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1ggixzy/ama_with_openais_sam_altman_kevin_weil_srinivas/",
+      "support": "https://www.hpcwire.com/aiwire/2024/10/31/sam-altman-says-no-gpt-5-this-year-in-reddit-ama/",
+      "note": "这是一句极简的大胆预测，未给出具体榜单或饱和阈值。评分按公开答复的字面范围，属于编辑判断。"
+    },
+    "kevin": {
+      "author": "Kevin Weil",
+      "origin": "OpenAI · u/kevinweil",
+      "channel": "Reddit",
+      "published": "2024-10-31",
+      "document": "OpenAI 官方 AMA · 主动执行任务",
+      "url": "https://www.reddit.com/r/ChatGPT/comments/1ggixzy/comment/luq8qrr/",
+      "support": "https://www.hpcwire.com/aiwire/2024/10/31/sam-altman-says-no-gpt-5-this-year-in-reddit-ama/",
+      "note": "原帖公布了参与账号及职务，日期按美国当地活动日。"
+    },
+    "tesla-2019": {
+      "author": "Elon Musk",
+      "origin": "Tesla · Autonomy Day",
+      "channel": "互联网公司",
+      "published": "2019-04-22",
+      "document": "Tesla Autonomy Day · Robotaxi",
+      "url": "https://www.youtube.com/watch?v=Ucp0TTmvqOE",
+      "indirect": true,
+      "support": "https://finance.yahoo.com/news/elon-musk-teslas-self-driving-111754776.html",
+      "note": "Tesla 官方视频为原始链接，发言内容据当日路透社报道核对。"
+    }
+  },
+  "claims": [
+    {
+      "id": "insights",
+      "source": "sam",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2026,
+        2026
+      ],
+      "when": "2026 年",
+      "title": "AI 系统能在科学研究中提出新见解",
+      "summary": "Altman 预计，系统将开始独立得出新见解。他没有把这一门槛限定到具体学科。",
+      "locate": "列举 2025 至 2027 年进展的段落中间一句。",
+      "check": "按至少一项由模型提出、可由研究者独立验证的新发现判定。并未要求 AI 独立完成整项研究或论文已获同行评议。",
+      "related": [
+        "robots"
+      ],
+      "evidence": {
+        "date": "2026-02-13",
+        "label": "OpenAI · 理论物理研究报告",
+        "url": "https://openai.com/index/new-result-theoretical-physics/",
+        "note": "GPT‑5.2 从研究人员给出的特例提出胶子散射振幅的通式，后续模型给出证明，研究者核验了结果。这里确认的是提出新见解，实验设计与核验仍有人类参与。",
+        "verdict": "已实现",
+        "extraLabel": "研究团队 · 论文与版本记录",
+        "extraUrl": "https://arxiv.org/abs/2602.12176"
+      }
+    },
+    {
+      "id": "junior-jobs",
+      "source": "jobs",
+      "topic": "就业冲击",
+      "type": "风险预警",
+      "years": [
+        2026,
+        2030
+      ],
+      "when": "未来 1 至 5 年",
+      "title": "AI 或将取代一半的初级白领岗位",
+      "summary": "Amodei 警告，入门级白领可能首先受到冲击。这个比例指向初级岗位，并未涵盖所有工作。",
+      "locate": "专访开头的第一项预测，另见作者 2026 年长文第 4 节。",
+      "check": "跟踪同一地区和职业分类的入门岗位净变化，单独识别 AI 替代、经济周期与招聘放缓。岗位发布量不能直接当成存量。",
+      "evidence": {
+        "date": "2026-12-15",
+        "label": "Anthropic 经济指数 · 阶段观察",
+        "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+        "note": "报告发现美国部分高 AI 暴露岗位的初级就业走弱，但总体失业与薪资数据尚未显示清晰的 AI 效应。现有指标无法证明一半岗位已被替代。"
+      },
+      "deadline": "2030-05-28"
+    },
+    {
+      "id": "demis-agi",
+      "source": "demis",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2030,
+        2035
+      ],
+      "when": "采访后的 5 至 10 年",
+      "title": "通用人工智能可能在五至十年内到来",
+      "summary": "Hassabis 认为，具备人类般通用适应能力的 AI 可能在这个时间区间出现。",
+      "locate": "主持人追问 AGI 的进度，紧接 Gemini 自主执行任务的讨论。",
+      "check": "核对多领域迁移能力、陌生任务学习和自主完成任务的表现。单项榜单第一不能证明通用性。",
+      "related": [
+        "lecun-agi",
+        "agi-coming",
+        "powerful-ai"
+      ],
+      "deadline": "2035-04-20"
+    },
+    {
+      "id": "agents-ecosystem",
+      "source": "baidu",
+      "topic": "社会变革",
+      "type": "个人预测",
+      "years": null,
+      "when": "未给出年份",
+      "title": "各行业创建的智能体数量将达数百万",
+      "summary": "李彦宏预计，各行业会把自身的规则、经验与数据交给专用智能体，催生数百万甚至更多智能体。",
+      "locate": "百度活动报道第一段引述。",
+      "check": "原文没有限定地区、平台或期限。按创建实例数达到数百万判定，仅衡量数量，不把活跃率、商业价值或独立产品数纳入。",
+      "evidence": {
+        "date": "2025-07-30",
+        "label": "微软 2025 财年第四季度业绩会实录",
+        "url": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4",
+        "note": "微软披露，客户当年利用 SharePoint 和 Copilot Studio 创建了 300 万个智能体。按创建规模，单一平台体系已经达到数百万。不能从这一数字推导独立产品数或月活规模。",
+        "verdict": "已实现"
+      }
+    },
+    {
+      "id": "benchmarks",
+      "source": "bench",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2025,
+        2025
+      ],
+      "when": "2025 年内",
+      "title": "2025 年所有基准测试都会趋于饱和",
+      "summary": "在被要求给出一个大胆预测时，Altman 简短回答，模型将让所有基准测试饱和。",
+      "locate": "在讨论串内查找问题 A bold prediction for 2025? 和 u/samaltman 的答复。",
+      "check": "按字面核对公开基准是否普遍失去区分能力。如果仍有公开基准能拉开前沿模型差距，且明显留有提升空间，则该判断未实现。",
+      "evidence": {
+        "date": "2025-12-11",
+        "label": "OpenAI · GPT-5.2 评测表",
+        "url": "https://openai.com/index/introducing-gpt-5-2/",
+        "note": "2025 年 12 月，GPT-5.2 Thinking 在 ARC-AGI-2 上为 52.9%，前代为 17.6%，仍存在很大差距。在 2024 年已推出的 SWE-bench Verified 上也只有 80%。按“所有”这一表述判为未实现。",
+        "verdict": "到期未实现",
+        "extraLabel": "ARC Prize · 2025 年度结果",
+        "extraUrl": "https://arcprize.org/blog/arc-prize-2025-results-analysis"
+      }
+    },
+    {
+      "id": "race-ending",
+      "source": "race",
+      "topic": "生存风险",
+      "type": "情景推演",
+      "years": [
+        2030,
+        2030
+      ],
+      "when": "竞速分支 · 2030 年中",
+      "title": "失控的超级智能接管世界，人类走向灭绝",
+      "summary": "《AI 2027》的竞速结局描绘了一个极端场景。各方持续加速研发，最终失去对系统的控制。",
+      "locate": "Race 结局末段，章节 2030: Takeover。",
+      "check": "先检查前提是否成立，包括超人编程、自动化研发、监督失效和生产自主化。此分支未给出灭绝事件的概率。",
+      "related": [
+        "slow-ending",
+        "open-risk",
+        "survey-risk"
+      ]
+    },
+    {
+      "id": "pulse",
+      "source": "kevin",
+      "topic": "技术突破",
+      "type": "产品预告",
+      "years": [
+        2025,
+        2025
+      ],
+      "when": "2025 年内",
+      "title": "主动执行任务、主动联系用户会成为 ChatGPT 的重点",
+      "summary": "Weil 预计，2025 年 ChatGPT 会重点发展自主执行任务和主动向用户提供更新的功能。",
+      "locate": "在原评论上方可见关于自主任务和主动消息的提问。",
+      "check": "以 2025 年有面向用户的功能同时覆盖自主工作与主动推送为准，无须所有账号都已开放。",
+      "evidence": {
+        "date": "2025-09-25",
+        "label": "OpenAI · ChatGPT Pulse 发布说明",
+        "url": "https://openai.com/index/introducing-chatgpt-pulse/",
+        "note": "ChatGPT agent 可跨工具完成任务，Pulse 随后以移动端预览形式主动开展研究、每天交付更新。两个功能均已面向用户提供。",
+        "verdict": "已实现",
+        "extraLabel": "OpenAI · ChatGPT agent",
+        "extraUrl": "https://openai.com/index/introducing-chatgpt-agent/"
+      }
+    },
+    {
+      "id": "robotaxi",
+      "source": "tesla-2019",
+      "topic": "社会变革",
+      "type": "个人预测",
+      "years": [
+        2020,
+        2020
+      ],
+      "when": "原话为次年，即 2020 年",
+      "title": "特斯拉将在美国部分地区推出无人驾驶出租车服务",
+      "summary": "马斯克在自动驾驶日给出了 Robotaxi 的运营时间表。这里核对首次启动时间，单独排除车队规模。",
+      "locate": "Autonomy Day 后段 Robotaxi 计划。",
+      "check": "需开通可载客的特斯拉无人出租车服务，仅售出支持驾驶辅助的车辆不满足条件。",
+      "evidence": {
+        "date": "2025-07-24",
+        "label": "Tesla · 2025 年第二季度 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025035806/tsla-20250630.htm",
+        "note": "特斯拉披露其 Robotaxi 服务在 2025 年 6 月才于奥斯汀启动。即使按这次有限试运营计，也已晚于 2020 年。",
+        "verdict": "到期未实现",
+        "extraLabel": "路透社 · 奥斯汀试运营报道",
+        "extraUrl": "https://www.reuters.com/business/autos-transportation/tesla-tiptoes-into-long-promised-robotaxi-service-2025-06-22/"
+      }
+    },
+    {
+      "id": "gpt-five",
+      "source": "sam-ama",
+      "topic": "技术突破",
+      "type": "产品预告",
+      "years": [
+        2024,
+        2024
+      ],
+      "when": "2024 年年底前",
+      "title": "OpenAI 当年不会发布名为 GPT-5 的模型",
+      "summary": "Altman 在回答发布时间的提问时区分了新模型发布与使用 GPT-5 这个名字。",
+      "locate": "回复询问 ChatGPT-5 或同级产品何时发布的用户。",
+      "check": "按正式产品名称判断。其他模型的能力即使接近 GPT-5，也不改变这一命名判断。",
+      "evidence": {
+        "date": "2025-08-07",
+        "label": "OpenAI · Introducing GPT-5",
+        "url": "https://openai.com/index/introducing-gpt-5/",
+        "note": "OpenAI 在 2025 年 8 月 7 日正式推出 GPT-5。按对外发布的产品名核对，2024 年内确实没有以该名称发布。",
+        "verdict": "已实现"
+      }
+    },
+    {
+      "id": "lecun-agi",
+      "source": "lecun",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2034,
+        2034
+      ],
+      "when": "至少十年，2034 年为最早观察点",
+      "title": "整合出接近人类能力的 AI 至少还要十年",
+      "summary": "LeCun 预计，感知、记忆、推理与分层规划会逐步成熟。把这些能力整合到一个系统中至少需要十年，甚至更久。",
+      "locate": "播客 02:04:35 至 02:06:38。",
+      "check": "这里给出最早时间。若提前出现能综合满足这些条件的系统才构成有力反证，不能把 2034 当成交付承诺。",
+      "related": [
+        "demis-agi",
+        "powerful-ai"
+      ],
+      "deadline": "2034-03-07"
+    },
+    {
+      "id": "hinton-reason",
+      "source": "geoff",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2028,
+        2028
+      ],
+      "when": "五年后",
+      "title": "AI 的推理能力可能优于人类",
+      "summary": "Hinton 在讨论家中房间刷漆的推理题时说，五年后系统或许能比我们推理得更好。",
+      "locate": "紧接涂漆推理题，主持人追问五年后的能力。",
+      "check": "需要跨领域的人机盲测并说明对照人群。局部考试超越人类不足以作出整体结论。",
+      "deadline": "2028-10-08"
+    },
+    {
+      "id": "bengio-window",
+      "source": "yos",
+      "topic": "生存风险",
+      "type": "概率预测",
+      "years": [
+        2028,
+        2043
+      ],
+      "when": "发言后 5 至 20 年，作者给出的 95% 区间",
+      "title": "超人智能可能在五至二十年内出现",
+      "summary": "Bengio 在讨论灾难性风险时给出了很宽的主观时间区间，强调研究路径和未来社会选择带来的不确定性。",
+      "locate": "问答 Q1 后的 A1 末段。",
+      "check": "保留概率区间含义。这个区间描述超人智能的出现时间，不是人类灭绝概率。",
+      "deadline": "2043-06-24"
+    },
+    {
+      "id": "zhang-models",
+      "source": "zhang",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": null,
+      "when": "长期判断，未指定年份",
+      "title": "全球基础大模型最终可能只剩十个以内",
+      "summary": "张亚勤认为，通用底座的开发门槛会越来越高，创业机会更多在行业模型、设备和智能体应用。",
+      "locate": "回答年轻人创业是否该入局基础大模型的问题。",
+      "check": "先明确模型家族、版本与独立底座的统计口径。没有给出最终时点，暂不判定。"
+    },
+    {
+      "id": "code-ninety",
+      "source": "cfr",
+      "topic": "就业冲击",
+      "type": "个人预测",
+      "years": [
+        2025,
+        2025
+      ],
+      "when": "2025 年 6 至 9 月",
+      "title": "三至六个月内，AI 或将编写九成代码",
+      "summary": "Amodei 在讨论编程职业时给出了这个时间表，并指出人仍需明确需求、系统设计和安全约束。",
+      "locate": "原始问答中从职业替代转入 coding、programming 的段落。",
+      "check": "原话没有给出公司、地区或代码计数口径。需要覆盖行业的同期新增代码数据，单一公司不能代表全球。",
+      "related": [
+        "code-almost-all"
+      ],
+      "evidence": {
+        "date": "2026-04-22",
+        "label": "Sundar Pichai · Google Cloud Next 2026",
+        "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/",
+        "note": "谷歌披露其新代码中由 AI 生成、工程师批准的占比从 2025 年秋的 50% 升至 2026 年 4 月的 75%。这只是单一公司的两个时间点，无法据此判断原话所指的整体比例。",
+        "verdict": "证据不足"
+      },
+      "deadline": "2025-09-10"
+    },
+    {
+      "id": "robots",
+      "source": "sam",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2027,
+        2027
+      ],
+      "when": "2027 年可能出现",
+      "title": "机器人或将开始承担现实世界的任务",
+      "summary": "在对未来三年的展望中，Altman 把机器人走出数字环境、在现实中完成任务放在了 2027 年。",
+      "locate": "文章前段依次谈到 2025、2026 和 2027 年的段落。",
+      "check": "区分演示、遥控和自主执行，核对开放环境下连续完成任务的成功率。作者没有限定机器人类型或商业规模。",
+      "related": [
+        "insights"
+      ]
+    },
+    {
+      "id": "powerful-ai",
+      "source": "dario",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2027,
+        2028
+      ],
+      "when": "最快一两年，也可能晚得多",
+      "title": "跨领域超越专家的强大 AI 最快一两年内出现",
+      "summary": "作者设想，系统可以自主开展长时间工作，在许多领域超过一流专家。他也明确保留进展放慢的可能。",
+      "locate": "文章定义 powerful AI 后的时间讨论及脚注 6、7。",
+      "check": "按作者的多项定义逐一比对。该窗口表达最早可能性，超过窗口只能说明早期情形没有出现。"
+    },
+    {
+      "id": "karpathy-agents",
+      "source": "karp",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2025,
+        2035
+      ],
+      "when": "2025 至 2035 年",
+      "title": "人们可能同时管理多组 AI 智能体",
+      "summary": "Karpathy 预计，智能体将用十年左右逐步成熟，人在关键节点介入，多个团队各自处理长期任务。",
+      "locate": "长帖后半段，谈到 Operator、长任务和管理多个团队的部分。",
+      "check": "核对真实工作中多智能体持续执行的时长、人工干预频率与最终交付质量。物理环境的进度可能更慢。"
+    },
+    {
+      "id": "collective",
+      "source": "elon",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2029,
+        2029
+      ],
+      "when": "到 2029 年",
+      "title": "AI 的智能可能超过全人类的总和",
+      "summary": "马斯克把超越单个人与超越全体人类分成两个时间点，对两者都保留了不确定性。",
+      "locate": "原帖第二句。",
+      "check": "“全人类的总和”没有统一测量尺度。可观察群体协作任务的变化，但无法由此直接推出普遍结论。",
+      "related": [
+        "single-human"
+      ]
+    },
+    {
+      "id": "superintelligence",
+      "source": "open",
+      "topic": "技术突破",
+      "type": "机构预测",
+      "years": [
+        2029,
+        2029
+      ],
+      "when": "本十年内，按 2020 年代末观察",
+      "title": "超级智能可能在本十年内出现",
+      "summary": "OpenAI 在介绍超级对齐项目时提出这个可能性，并说明控制更聪明系统仍需要技术突破。",
+      "locate": "Introducing Superalignment 开头有关 this decade 的一段。",
+      "check": "以跨领域能力及自主研究证据核对。团队设定的四年研究目标是另一个时间概念。",
+      "related": [
+        "open-risk"
+      ]
+    },
+    {
+      "id": "open-risk",
+      "source": "open",
+      "topic": "生存风险",
+      "type": "风险预警",
+      "years": null,
+      "when": "未指明发生日期",
+      "title": "超级智能可能使人类失去主导权，甚至走向灭绝",
+      "summary": "OpenAI 强调超级智能既能帮助解决重大问题，也可能造成灾难性后果。文中没有给出灭绝日期。",
+      "locate": "正文第一段对潜在收益与危险的并列说明。",
+      "check": "把系统出现、不可控性与最终后果分开记录。可跟进失控征兆和安全评估，无法凭时间流逝证伪。",
+      "related": [
+        "superintelligence",
+        "survey-risk"
+      ]
+    },
+    {
+      "id": "slow-ending",
+      "source": "slow",
+      "topic": "社会变革",
+      "type": "情景推演",
+      "years": [
+        2029,
+        2029
+      ],
+      "when": "放缓分支 · 2029 年",
+      "title": "基本收入缓解贫困，财富差距却继续扩大",
+      "summary": "在《AI 2027》的另一种结局里，机器人走向普及，基本收入与援助改善生活，持有 AI 资产的人获益更多。",
+      "locate": "Slowdown 结局中 2029: Transformation 一节。",
+      "check": "分别观察自动化普及、收入保障覆盖和财富份额变化。该路径依赖一系列治理选择。",
+      "related": [
+        "race-ending"
+      ]
+    },
+    {
+      "id": "office",
+      "source": "jassy",
+      "topic": "就业冲击",
+      "type": "机构预测",
+      "years": null,
+      "when": "未来几年，未给出截止年",
+      "title": "亚马逊预计 AI 将使公司职员总数减少",
+      "summary": "Jassy 在致员工信中写道，部分岗位需要的人会减少，另一些会增加，效率提升预期将压低公司职员总量。",
+      "locate": "员工信中讨论 corporate workforce 的段落。",
+      "check": "只比较企业职员口径，拆分仓储物流、并购和业务周期，同时查找公司明确披露的 AI 影响。",
+      "evidence": {
+        "date": "2026-01-28",
+        "label": "Amazon · 组织调整公告",
+        "url": "https://www.aboutamazon.com/news/company-news/amazon-layoffs-corporate-jan-2026",
+        "note": "亚马逊宣布一轮约 1.6 万个岗位的调整，也列举了减少管理层级等原因。没有足够依据把这些变化直接归因于 AI。",
+        "verdict": "证据不足"
+      }
+    },
+    {
+      "id": "simon-security",
+      "source": "simon",
+      "topic": "安全隐患",
+      "type": "风险预警",
+      "years": [
+        2026,
+        2026
+      ],
+      "when": "2026 年度预测",
+      "title": "编程智能体可能引发标志性安全事故",
+      "summary": "Willison 担心，开发者长期授予智能体过高权限，连续平安无事的经验会让团队低估风险。",
+      "locate": "一年期安全预测，播客 21:21。",
+      "check": "检查公开事故报告是否明确涉及编程智能体、授权失误与广泛影响。作者没有定义损失规模。"
+    },
+    {
+      "id": "ai-workforce",
+      "source": "reflect",
+      "topic": "就业冲击",
+      "type": "个人预测",
+      "years": [
+        2025,
+        2025
+      ],
+      "when": "2025 年",
+      "title": "首批智能体或将加入劳动力队伍，改变企业产出",
+      "summary": "Altman 将智能体进入实际工作流程与企业产出的实质改变放在了一起。两项主张需要分别检验。",
+      "locate": "文章后段关于 join the workforce 的表述。",
+      "check": "核查可用的智能体产品、企业真实使用记录，以及对照条件下的产出变化。",
+      "evidence": {
+        "date": "2025-05-16",
+        "label": "OpenAI · Introducing Codex",
+        "url": "https://openai.com/index/introducing-codex/",
+        "note": "Codex 已可独立完成部分编程任务，企业报告也记录了员工自述的时间节省。现有材料无法把企业整体产出变化单独归因于智能体。",
+        "verdict": "部分实现",
+        "extraLabel": "OpenAI · 企业 AI 应用报告",
+        "extraUrl": "https://openai.com/business/guides-and-resources/the-state-of-enterprise-ai-2025-report/"
+      }
+    },
+    {
+      "id": "single-human",
+      "source": "elon",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2025,
+        2025
+      ],
+      "when": "发帖时所说的明年，即 2025 年",
+      "title": "AI 可能比任何一个人都聪明",
+      "summary": "马斯克对单个人类和集体智能做了两个判断。前一句使用的是相对时间，基准为 2024 年的帖子。",
+      "locate": "原帖第一句。",
+      "check": "没有统一的“聪明”度量。任何单项测试的高分都不足以推导出跨领域结论。",
+      "related": [
+        "collective"
+      ],
+      "evidence": {
+        "date": "2025-12-11",
+        "label": "OpenAI · GPT-5.2 测评",
+        "url": "https://openai.com/index/introducing-gpt-5-2/",
+        "verdict": "证据不足",
+        "note": "论文、推理与职业任务的单项结果不足以衡量“比任何人都聪明”。发言者没有给出可复现的综合尺度，不能判为命中或失败。"
+      }
+    },
+    {
+      "id": "empathy",
+      "source": "lee",
+      "topic": "就业冲击",
+      "type": "个人预测",
+      "years": null,
+      "when": "未给出年份",
+      "title": "重复性职业将被替代，建立信任更显重要",
+      "summary": "李开复认为，沟通、组织关系和赢得客户信任等能力很难交给 AI，人的价值会更多体现在这些方面。",
+      "locate": "访谈第十节，关于人的意义和重复性工作的问答。",
+      "check": "观察同一职业的任务构成、用工数量和薪酬变化，区分岗位消失与技能需求变化。"
+    },
+    {
+      "id": "personal-agent",
+      "source": "bill",
+      "topic": "社会变革",
+      "type": "个人预测",
+      "years": [
+        2028,
+        2028
+      ],
+      "when": "自 2023 年起五年内",
+      "title": "用自然语言交代需求，智能体替你跨应用办事",
+      "summary": "盖茨设想，个人助理将理解用户背景，在不同服务之间完成任务，减少人们逐个操作应用的需要。",
+      "locate": "文章开头五年展望和对智能体的定义。",
+      "check": "检查普通用户能否通过自然语言让同一助理在多项服务间连续完成任务，记录授权和人工接管情况。",
+      "evidence": {
+        "date": "2025-07-17",
+        "label": "OpenAI · ChatGPT agent 发布说明",
+        "url": "https://openai.com/index/introducing-chatgpt-agent/",
+        "note": "产品可按自然语言在多个工具间执行连续任务。广泛普及、长期掌握用户偏好及对传统应用的替代程度，仍待观察。",
+        "verdict": "部分实现"
+      },
+      "deadline": "2028-11-09"
+    },
+    {
+      "id": "software-horizon",
+      "source": "metr",
+      "topic": "技术突破",
+      "type": "趋势外推",
+      "years": [
+        2035,
+        2035
+      ],
+      "when": "从 2025 年起不到十年",
+      "title": "智能体或可独立完成需人类数周的软件任务",
+      "summary": "METR 将任务时长的历史增长趋势向未来延伸，预计智能体能够解决相当一部分耗时数天或数周的任务。",
+      "locate": "研究开头概述及时间跨度外推。",
+      "check": "用未公开的真实软件任务与专家基准工时复测。只有趋势保持且基准能反映实际工作时，外推才有意义。",
+      "deadline": "2035-03-19"
+    },
+    {
+      "id": "survey-risk",
+      "source": "grace",
+      "topic": "生存风险",
+      "type": "研究调查",
+      "years": null,
+      "when": "未给出统一时限",
+      "title": "部分研究者给极端灾难至少一成的可能性",
+      "summary": "随问题措辞不同，38% 至 51% 的受访者给出至少 10% 的主观概率，后果可能与人类灭绝一样严重。",
+      "locate": "论文首版摘要最后一句。",
+      "check": "这里有两层比例，前者为受访者占比，后者是个人估计的概率下限。两者都不能直接解读为人类灭绝概率。",
+      "related": [
+        "open-risk"
+      ]
+    },
+    {
+      "id": "all-tasks-10",
+      "source": "grace",
+      "topic": "技术突破",
+      "type": "研究调查",
+      "years": [
+        2027,
+        2027
+      ],
+      "when": "到 2027 年，汇总概率 10%",
+      "title": "机器在所有任务上胜过人的概率或达 10%",
+      "summary": "调查汇总假定科学研究持续推进，并要求机器无需人类协助。10% 是时间分布中的一个点。",
+      "locate": "摘要中以科学发展不中断为前提的预测。",
+      "check": "保留完整定义和预测分布。一次事件结果不足以衡量这组概率的校准水平。",
+      "related": [
+        "all-tasks-50",
+        "occupations"
+      ]
+    },
+    {
+      "id": "all-tasks-50",
+      "source": "grace",
+      "topic": "技术突破",
+      "type": "研究调查",
+      "years": [
+        2047,
+        2047
+      ],
+      "when": "到 2047 年，汇总概率 50%",
+      "title": "机器全面超越人类的预测中位年份为 2047 年",
+      "summary": "受访者对所有任务均能胜过人类的无人协助机器给出了时间分布。这与所有职业都能自动化的提问相距甚远。",
+      "locate": "首版摘要中 2047 年一项。",
+      "check": "先核对任务覆盖、外部协助与能力测试，再与同调查职业自动化问题分开分析。",
+      "related": [
+        "all-tasks-10",
+        "occupations"
+      ]
+    },
+    {
+      "id": "occupations",
+      "source": "grace",
+      "topic": "就业冲击",
+      "type": "研究调查",
+      "years": [
+        2116,
+        2116
+      ],
+      "when": "到 2116 年，汇总概率 50%",
+      "title": "所有职业都可完全自动化的中位预测落在 2116 年",
+      "summary": "调查汇总的概率到 2037 年为 10%，到 2116 年为 50%。这是技术可行性的时间判断，实际就业还受制度和成本影响。",
+      "locate": "首版摘要关于 fully automatable 的句子。",
+      "check": "按调查职业定义评估端到端可自动化能力，避免用某道题的表现推算真实岗位消失。",
+      "related": [
+        "all-tasks-50"
+      ]
+    },
+    {
+      "id": "agi-coming",
+      "source": "deep",
+      "topic": "技术突破",
+      "type": "机构预测",
+      "years": null,
+      "when": "未来几年，未给出截止年",
+      "title": "多数认知任务达到人类水平的 AGI 或在几年内出现",
+      "summary": "DeepMind 作者把通用人工智能的门槛放在大多数认知任务上至少达到人类水平，也讨论了自主执行带来的风险。",
+      "locate": "导语之后首段对 AGI 的定义与时间展望。",
+      "check": "预先固定认知任务的代表性样本、人类参照组和计算预算，不能将少数竞赛成绩当成全面证据。"
+    },
+    {
+      "id": "disruption",
+      "source": "anth",
+      "topic": "社会变革",
+      "type": "机构预测",
+      "years": [
+        2033,
+        2033
+      ],
+      "when": "从 2023 年起的十年内",
+      "title": "AI 的影响可能开始比肩工业革命和科学革命",
+      "summary": "Anthropic 预计，跨行业的深刻变化可能在十年内显现。团队同时讨论了竞争压力、就业和权力结构的变化。",
+      "locate": "第一节 Our rough view on rapid AI progress 的开头和总结。",
+      "check": "以跨行业生产率、技术扩散和劳动力变化观察影响是否开始显现。历史类比没有单一判定指标。",
+      "deadline": "2033-03-08"
+    },
+    {
+      "id": "power",
+      "source": "ali",
+      "topic": "社会变革",
+      "type": "企业目标",
+      "years": [
+        2032,
+        2032
+      ],
+      "when": "到 2032 年",
+      "title": "阿里云全球数据中心规模目标超过 20 GW",
+      "summary": "为满足 AI 需求，吴泳铭公布了全球数据中心容量目标。这项基础设施计划能用来观察 AI 扩张的能源需求。",
+      "locate": "集团新闻稿中吴泳铭对数据中心的原话。",
+      "check": "核对 2032 年全球实际运营容量，区分已投产、已签约与在建项目。GW 是功率单位，不能当作年用电量。"
+    },
+    {
+      "id": "unrest",
+      "source": "will",
+      "topic": "生存风险",
+      "type": "情景推演",
+      "years": [
+        2031,
+        2031
+      ],
+      "when": "六年后的悲观情景",
+      "title": "若 AI 能接手几乎所有工作，社会或陷入大规模动荡",
+      "summary": "Willison 设想，若通用人工智能足以替代绝大多数人的工作，严重的经济后果与社会动荡可能同时发生。",
+      "locate": "六年期悲观分支 Six years dystopian。",
+      "check": "先判断假设中的能力是否出现，再研究经济冲击与动荡是否有因果关联。作者同时提出了乐观情景。",
+      "deadline": "2031-01-10"
+    },
+    {
+      "id": "pulitzer",
+      "source": "will",
+      "topic": "社会变革",
+      "type": "个人预测",
+      "years": [
+        2028,
+        2028
+      ],
+      "when": "三年之内",
+      "title": "生成式 AI 辅助的调查报道可能获得普利策奖",
+      "summary": "Willison 看好记者把模型用于调查环节。他特别区分了用生成式工具协助调查与由模型代写报道。",
+      "locate": "Three years 部分，作者另附早期机器学习工具的说明。",
+      "check": "核查获奖名单和编辑部披露的调查过程，要求能区分传统机器学习、生成式 AI 与一般软件辅助。",
+      "deadline": "2028-01-10"
+    },
+    {
+      "id": "browser",
+      "source": "simon",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2029,
+        2029
+      ],
+      "when": "三年之内",
+      "title": "主要靠 AI 辅助编程的新浏览器或将问世",
+      "summary": "Willison 认为浏览器虽极其复杂，却有成熟的兼容性测试，给智能体反复尝试和修正提供了条件。",
+      "locate": "三年期浏览器预测，播客 65:13。",
+      "check": "核查代码仓库、生成记录和兼容性测试，区分自研浏览器与给现有引擎套一层界面。",
+      "evidence": {
+        "date": "2026-01-23",
+        "label": "Simon Willison 访谈 FastRender 作者",
+        "url": "https://simonwillison.net/2026/jan/23/fastrender/",
+        "note": "Cursor 的智能体从头编写了浏览器原型，已能加载部分真实网页。访谈演示时 JavaScript 引擎仍不能工作，暂不认定已完成完整浏览器。",
+        "verdict": "部分实现",
+        "extraLabel": "Cursor · 项目开发记录",
+        "extraUrl": "https://cursor.com/blog/scaling-agents"
+      },
+      "deadline": "2029-01-08"
+    },
+    {
+      "id": "demis-science",
+      "source": "demis",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2030,
+        2035
+      ],
+      "when": "采访后的 5 至 10 年",
+      "title": "AI 可能自主提出并解决重要科学问题",
+      "summary": "他预计系统将能识别值得研究的重要问题或猜想，并进一步给出解答。",
+      "locate": "访谈后段关于科学猜想的问答。",
+      "check": "需同时证明原始问题由模型提出、科学价值获认可、解答得到独立复核。只完成给定题目尚不满足。",
+      "related": [
+        "insights"
+      ],
+      "deadline": "2035-04-20"
+    },
+    {
+      "id": "zhang-agents",
+      "source": "zhang",
+      "topic": "社会变革",
+      "type": "个人预测",
+      "years": [
+        2029,
+        2031
+      ],
+      "when": "未来 3 至 5 年",
+      "title": "专用智能体将从消费端走向各个行业",
+      "summary": "他预计行业智能体会在安全与合规约束下进入实际业务流程，物理智能和生物智能也会同步发展。",
+      "locate": "访谈结尾讨论产业 AI 的三大方向。",
+      "check": "核查多个垂直行业的实际工作流程和长期使用情况，不能只数产品发布。",
+      "deadline": "2031-03-25"
+    },
+    {
+      "id": "code-almost-all",
+      "source": "cfr",
+      "topic": "就业冲击",
+      "type": "个人预测",
+      "years": [
+        2026,
+        2026
+      ],
+      "when": "约 2026 年 3 月",
+      "title": "十二个月内，AI 或将编写几乎所有代码",
+      "summary": "Amodei 在讨论编程职业时给出了这个时间表，并指出人仍需明确需求、系统设计和安全约束。",
+      "locate": "原始问答中从职业替代转入 coding、programming 的段落。",
+      "check": "原话没有给出公司、地区或代码计数口径。需要覆盖行业的同期新增代码数据，单一公司不能代表全球。",
+      "related": [
+        "code-ninety"
+      ],
+      "evidence": {
+        "date": "2026-04-22",
+        "label": "Sundar Pichai · Google Cloud Next 2026",
+        "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/",
+        "note": "谷歌披露其新代码中由 AI 生成、工程师批准的占比从 2025 年秋的 50% 升至 2026 年 4 月的 75%。这只是单一公司的两个时间点，无法据此判断原话所指的整体比例。",
+        "verdict": "证据不足"
+      },
+      "deadline": "2026-03-10"
+    }
+  ],
+  "profiles": {
+    "Sam Altman": {
+      "role": "OpenAI 联合创始人",
+      "alias": "萨姆·奥特曼 山姆·奥尔特曼",
+      "group": "大模型与 AI"
+    },
+    "Dario Amodei": {
+      "role": "Anthropic 联合创始人",
+      "alias": "达里奥·阿莫迪 Claude",
+      "group": "大模型与 AI"
+    },
+    "Demis Hassabis": {
+      "role": "Google DeepMind 联合创始人",
+      "alias": "德米斯·哈萨比斯 哈萨比斯 Gemini",
+      "group": "大模型与 AI"
+    },
+    "Yann LeCun": {
+      "role": "Meta AI 首席科学家（发言时）",
+      "alias": "杨立昆 勒昆",
+      "group": "大模型与 AI"
+    },
+    "Geoffrey Hinton": {
+      "role": "多伦多大学教授 · 深度学习研究者",
+      "alias": "杰弗里·辛顿",
+      "group": "大模型与 AI"
+    },
+    "Yoshua Bengio": {
+      "role": "Mila 创始人 · 深度学习研究者",
+      "alias": "约书亚·本吉奥 本吉欧",
+      "group": "大模型与 AI"
+    },
+    "Andrej Karpathy": {
+      "role": "OpenAI 联合创始成员",
+      "alias": "安德烈·卡帕西 特斯拉",
+      "group": "大模型与 AI"
+    },
+    "李彦宏": {
+      "role": "百度创始人 · 文心大模型",
+      "alias": "Robin Li Baidu ERNIE",
+      "group": "大模型与 AI"
+    },
+    "李开复": {
+      "role": "零一万物创始人",
+      "alias": "Kai-Fu Lee 01.AI",
+      "group": "大模型与 AI"
+    },
+    "张亚勤": {
+      "role": "清华大学智能产业研究院院长",
+      "alias": "Tsinghua AIR",
+      "group": "大模型与 AI"
+    },
+    "Elon Musk": {
+      "role": "xAI 创始人 · Tesla CEO",
+      "alias": "伊隆·马斯克 特斯拉 Grok",
+      "group": "大模型与 AI"
+    },
+    "Kevin Weil": {
+      "role": "OpenAI 首席产品官（发言时）",
+      "alias": "凯文·韦尔",
+      "group": "大模型与 AI"
+    },
+    "Simon Willison": {
+      "role": "Django 联合创始人 · AI 工具开发者",
+      "alias": "西蒙·威利森",
+      "group": "大模型与 AI"
+    },
+    "Bill Gates": {
+      "role": "微软联合创始人",
+      "alias": "比尔·盖茨 Microsoft",
+      "group": "科技企业领袖"
+    },
+    "Andy Jassy": {
+      "role": "Amazon CEO",
+      "alias": "安迪·贾西 亚马逊",
+      "group": "科技企业领袖"
+    },
+    "吴泳铭": {
+      "role": "阿里巴巴集团 CEO",
+      "alias": "Eddie Wu 阿里云",
+      "group": "科技企业领袖"
+    },
+    "Daniel Kokotajlo 等": {
+      "role": "AI Futures Project · 联合情景报告",
+      "alias": "AI 2027 丹尼尔·科科塔伊洛 Scott Alexander Thomas Larsen Eli Lifland Romeo Dean",
+      "group": "机构与联合研究"
+    },
+    "Jan Leike、Ilya Sutskever": {
+      "role": "OpenAI · 超级对齐联合署名",
+      "alias": "伊利亚·苏茨克维 扬·莱克",
+      "group": "机构与联合研究"
+    },
+    "Anthropic": {
+      "role": "Anthropic · 实验室报告",
+      "alias": "Claude",
+      "group": "机构与联合研究"
+    },
+    "Anca Dragan 等": {
+      "role": "Google DeepMind · 联合署名",
+      "alias": "Rohin Shah Four Flynn Shane Legg",
+      "group": "机构与联合研究"
+    },
+    "Katja Grace 等": {
+      "role": "AI Impacts · 研究者调查",
+      "alias": "人工智能调查 论文",
+      "group": "机构与联合研究"
+    },
+    "METR": {
+      "role": "模型能力评估研究团队",
+      "alias": "Model Evaluation & Threat Research",
+      "group": "机构与联合研究"
+    }
+  }
+}

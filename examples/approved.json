@@ -1,0 +1,32 @@
+{
+  "inbox": 1,
+  "sourceId": "loving-grace",
+  "source": {
+    "author": "Dario Amodei",
+    "origin": "Anthropic · 个人文章",
+    "channel": "个人博客",
+    "published": "2024-10",
+    "document": "Machines of Loving Grace",
+    "url": "https://darioamodei.com/essay/machines-of-loving-grace"
+  },
+  "claims": [
+    {
+      "id": "early-powerful",
+      "source": "loving-grace",
+      "topic": "技术突破",
+      "type": "个人预测",
+      "years": [
+        2026,
+        2026
+      ],
+      "when": "最早可能在 2026 年，也可能晚得多",
+      "title": "强大 AI 最早可能在 2026 年出现",
+      "summary": "Amodei 在文章中把 2026 年列为一种可能的最早时间，同时承认技术进展可能需要更长时间。",
+      "locate": "定义 powerful AI 之后、进入具体领域讨论之前的段落。",
+      "check": "对照作者给出的能力和部署条件逐项核对。最早出现的时间不等于承诺的截止日。",
+      "related": [
+        "powerful-ai"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0f11">
+  <meta name="description" content="AI 末日预言录，检索人工智能与社会、就业及人类存亡的公开预测。追溯原始发言与预测时间。">
+  <title>AI 末日预言录 · 奇点档案</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="archive.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <a href="#archive" id="brand"><img src="mark.svg" alt="" width="35" height="35">奇点档案</a>
+    <nav aria-label="浏览方式">
+      <button data-page="archive" class="active"><i data-icon="archive"></i>预言库</button>
+      <button data-page="people"><i data-icon="people"></i>人物档案</button>
+      <button data-page="review"><i data-icon="check"></i>预言复盘</button>
+      <button data-page="timeline"><i data-icon="timeline"></i>时间轴</button>
+      <button data-page="sources"><i data-icon="layers"></i>来源索引</button>
+    </nav>
+    <div class="tools">
+      <button data-page="saved" aria-label="我的收藏"><i data-icon="bookmark"></i><span>我的收藏</span><b id="savedCount"></b></button>
+      <span class="pipe"></span>
+      <button id="method" aria-label="收录说明"><i data-icon="book"></i><span>收录说明</span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="kicker">AI FORECAST ARCHIVE</div>
+      <h1>AI 末日预言录</h1>
+      <p>追踪 AI 领袖的公开预测，查阅原始发言，核对哪些已经实现。</p>
+      <div class="facts" id="facts"></div>
+    </div>
+  </section>
+  <div class="wrap" id="workspace">
+    <section id="intro" hidden></section>
+    <section id="filters" class="filters" aria-label="检索与筛选">
+      <div class="topline">
+        <div id="topics" role="group" aria-label="预言主题"></div>
+        <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="搜索预言、人物或机构" aria-label="搜索预言、人物或机构"><kbd>/</kbd></label>
+      </div>
+      <div class="bar">
+        <div id="selects">
+          <label><i data-icon="calendar"></i><select aria-label="预测年份" id="target"></select></label>
+          <label id="authorLabel"><i data-icon="people"></i><select aria-label="人物标签" id="author"></select></label>
+          <label><i data-icon="globe"></i><select aria-label="来源类型" id="channel"></select></label>
+          <label><i data-icon="check"></i><select aria-label="核验状态" id="result"></select></label>
+          <button class="more" id="more" aria-expanded="false"><i data-icon="sliders"></i>更多筛选</button>
+        </div>
+        <div class="sort">
+          <label><i data-icon="sort"></i><select aria-label="排序" id="order"></select></label>
+          <div id="layout"><button id="grid" aria-label="卡片视图" title="卡片视图"><i data-icon="grid"></i></button><button id="list" aria-label="列表视图" title="列表视图"><i data-icon="list"></i></button></div>
+        </div>
+      </div>
+      <div id="extras" hidden>
+        <label>发布年份<select id="published" aria-label="发布年份"></select></label>
+        <label>发言性质<select id="kind" aria-label="发言性质"></select></label>
+        <label>来源核对<select id="proof" aria-label="来源核对"></select></label>
+        <label>我的投票<select id="mine" aria-label="我的投票"></select></label>
+        <button class="border" id="export"><i data-icon="download"></i>导出筛选结果 CSV</button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+    </section>
+    <div id="results"></div>
+    <div id="bottom"></div>
+  </div>
+</main>
+<footer class="wrap"><span>奇点档案 · 中文摘要不代表原作者逐字表述</span><button id="backtop">回到顶部</button></footer>
+<dialog aria-labelledby="detailTitle"><div id="detail"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>请启用 JavaScript 查看本地预言档案并使用筛选。</noscript>
+</body>
+</html>

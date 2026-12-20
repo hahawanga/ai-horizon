@@ -1,0 +1,112 @@
+{
+  "Sam Altman": {
+    "role": "OpenAI 联合创始人",
+    "alias": "萨姆·奥特曼 山姆·奥尔特曼",
+    "group": "大模型与 AI"
+  },
+  "Dario Amodei": {
+    "role": "Anthropic 联合创始人",
+    "alias": "达里奥·阿莫迪 Claude",
+    "group": "大模型与 AI"
+  },
+  "Demis Hassabis": {
+    "role": "Google DeepMind 联合创始人",
+    "alias": "德米斯·哈萨比斯 哈萨比斯 Gemini",
+    "group": "大模型与 AI"
+  },
+  "Yann LeCun": {
+    "role": "Meta AI 首席科学家（发言时）",
+    "alias": "杨立昆 勒昆",
+    "group": "大模型与 AI"
+  },
+  "Geoffrey Hinton": {
+    "role": "多伦多大学教授 · 深度学习研究者",
+    "alias": "杰弗里·辛顿",
+    "group": "大模型与 AI"
+  },
+  "Yoshua Bengio": {
+    "role": "Mila 创始人 · 深度学习研究者",
+    "alias": "约书亚·本吉奥 本吉欧",
+    "group": "大模型与 AI"
+  },
+  "Andrej Karpathy": {
+    "role": "OpenAI 联合创始成员",
+    "alias": "安德烈·卡帕西 特斯拉",
+    "group": "大模型与 AI"
+  },
+  "李彦宏": {
+    "role": "百度创始人 · 文心大模型",
+    "alias": "Robin Li Baidu ERNIE",
+    "group": "大模型与 AI"
+  },
+  "李开复": {
+    "role": "零一万物创始人",
+    "alias": "Kai-Fu Lee 01.AI",
+    "group": "大模型与 AI"
+  },
+  "张亚勤": {
+    "role": "清华大学智能产业研究院院长",
+    "alias": "Tsinghua AIR",
+    "group": "大模型与 AI"
+  },
+  "Elon Musk": {
+    "role": "xAI 创始人 · Tesla CEO",
+    "alias": "伊隆·马斯克 特斯拉 Grok",
+    "group": "大模型与 AI"
+  },
+  "Kevin Weil": {
+    "role": "OpenAI 首席产品官（发言时）",
+    "alias": "凯文·韦尔",
+    "group": "大模型与 AI"
+  },
+  "Simon Willison": {
+    "role": "Django 联合创始人 · AI 工具开发者",
+    "alias": "西蒙·威利森",
+    "group": "大模型与 AI"
+  },
+  "Bill Gates": {
+    "role": "微软联合创始人",
+    "alias": "比尔·盖茨 Microsoft",
+    "group": "科技企业领袖"
+  },
+  "Andy Jassy": {
+    "role": "Amazon CEO",
+    "alias": "安迪·贾西 亚马逊",
+    "group": "科技企业领袖"
+  },
+  "吴泳铭": {
+    "role": "阿里巴巴集团 CEO",
+    "alias": "Eddie Wu 阿里云",
+    "group": "科技企业领袖"
+  },
+  "Daniel Kokotajlo 等": {
+    "role": "AI Futures Project · 联合情景报告",
+    "alias": "AI 2027 丹尼尔·科科塔伊洛 Scott Alexander Thomas Larsen Eli Lifland Romeo Dean",
+    "group": "机构与联合研究"
+  },
+  "Jan Leike、Ilya Sutskever": {
+    "role": "OpenAI · 超级对齐联合署名",
+    "alias": "伊利亚·苏茨克维 扬·莱克",
+    "group": "机构与联合研究"
+  },
+  "Anthropic": {
+    "role": "Anthropic · 实验室报告",
+    "alias": "Claude",
+    "group": "机构与联合研究"
+  },
+  "Anca Dragan 等": {
+    "role": "Google DeepMind · 联合署名",
+    "alias": "Rohin Shah Four Flynn Shane Legg",
+    "group": "机构与联合研究"
+  },
+  "Katja Grace 等": {
+    "role": "AI Impacts · 研究者调查",
+    "alias": "人工智能调查 论文",
+    "group": "机构与联合研究"
+  },
+  "METR": {
+    "role": "模型能力评估研究团队",
+    "alias": "Model Evaluation & Threat Research",
+    "group": "机构与联合研究"
+  }
+}

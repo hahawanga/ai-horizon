@@ -1,0 +1,41 @@
+[
+  {
+    "kind": "feed",
+    "origin": "OpenAI",
+    "channel": "前沿实验室",
+    "url": "https://openai.com/news/rss.xml"
+  },
+  {
+    "kind": "feed",
+    "origin": "Google DeepMind",
+    "channel": "前沿实验室",
+    "url": "https://deepmind.google/blog/rss.xml"
+  },
+  {
+    "kind": "feed",
+    "origin": "Sam Altman",
+    "channel": "个人博客",
+    "url": "https://blog.samaltman.com/posts.atom"
+  },
+  {
+    "kind": "feed",
+    "origin": "Simon Willison",
+    "channel": "个人博客",
+    "url": "https://simonwillison.net/atom/everything/"
+  },
+  {
+    "kind": "x",
+    "origin": "X",
+    "channel": "X",
+    "enabled": false,
+    "query": "(from:karpathy OR from:sama OR from:elonmusk) (AI OR agents OR AGI) -is:retweet"
+  },
+  {
+    "kind": "reddit",
+    "origin": "r/ChatGPT · OpenAI AMA",
+    "channel": "Reddit",
+    "enabled": false,
+    "community": "ChatGPT",
+    "query": "author:OpenAI OR author:samaltman OR author:kevinweil OR author:markchen90"
+  }
+]

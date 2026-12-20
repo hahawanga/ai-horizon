@@ -1,2 +1,95 @@
-# ai-horizon
-AI 末日预言录 · 追溯 AI 领袖的公开预测、核验结果与个人成绩，支持每日采集、投票和到期提醒。
+# 奇点档案 · AI 末日预言录
+
+这个项目把公开原始资料和可独立核查的预言分开保存。本版包含 30 份资料、41 条预言、16 位科技人物及 6 个机构或联合署名。浏览时无需 Python、数据库服务或 API 密钥。想继续维护档案时，使用 Python 3.11 或更新版本，采集与出站均只依赖标准库。
+
+## 打开网站
+
+解压整个压缩包，双击 `dist/index.html`。文件夹里的脚本、样式和图片请一起保留。另行提供的单文件 HTML 可独立打开。原文链接需要网络，部分平台要求登录。
+
+- 搜索框支持空格分隔多个条件。按 / 聚焦搜索框。点卡片看原文定位、核验方法和相关预测。
+- 用“预测年份”找某年的预言，用“更多筛选 → 发布年份”找当年说过的话。“更多筛选”也可以导出当前全部匹配项。
+- 时间轴默认按窗口末年排列，可切换到发布时间。来源索引按原文归集。同一篇原文可对应多条预言。
+- 收藏只保存在本浏览器。浏览器可能隔离本地文件的存储，移动 HTML 后请保留原来的 CSV 导出。
+
+## 开启互动网站
+
+Windows 用户解压后可以双击 `启动网站.cmd`。也可以在项目根目录执行以下命令，要求 Python 3.11 或更高版本。按 Ctrl+C 可停止。
+
+```bash
+python server.py --open
+```
+
+- 人物档案可按姓名或机构查找。点击人名打开全部站内记录。成功率按已实现除以可判定条数计算，小样本附分子和分母。点击“预言复盘”检查具体结论和后续证据。
+- 单文件版选择“相信”或“不相信”时仅在本机保存，点击铃铛可下载日历，查看到期邮件示例。“更多筛选 → 我的投票”可回看选择。已到期或有明确结论后，详情中另有个人结果判断。
+- 服务默认在 [本机网站](http://127.0.0.1:8765/) 运行，同一服务各浏览器可共享票数并改票。独立 HTML 与服务端投票不自动同步。
+- 邮件需要持续运行的 HTTPS 服务和可用的发信账户。通过进程环境配置 PUBLIC_URL、SMTP_HOST、SMTP_USER、SMTP_PASSWORD、SMTP_FROM。仅在配置齐全时显示邮箱输入框。程序不自动读取 .env 文件。具体部署、通知时间、退订和清理见手册第 7 节。
+- 邮箱确认后，到观察日结束后的次日北京时间 09:00 起发送原始发言、用户当时的选择和核验进展。证据未齐时先告知进展，之后一年内有明确结论再补发一次。没有可推算日期的预言不设提醒。
+
+## 开始维护
+
+在解压目录打开终端。下文使用 `python` 表示 Python 3.11+ 解释器。Windows 可改成 `py -3.11` 或解释器完整路径，Linux 可用 `python3`。
+
+```bash
+python archive.py init
+python archive.py check
+python archive.py due
+python -m unittest discover -s tests -v
+```
+
+旧版编辑库单独保留，旧库自录的条目需要按新版标准复核后迁入。初次运行自动建立 `runtime/editor-v2.db`，只导入一次 `data/archive.json`。再次启动保留新增、修改与撤下记录。不要直接编辑生成文件 `dist/archive.js`。
+
+## 用一份真实资料演练
+
+下面的命令使用全新的独立示例数据库，首次导入的候选编号为 1。示例是 Dario Amodei 2024 年 10 月的文章。执行到 approve 只会改变示例数据库，默认站点不受影响。
+
+```bash
+python archive.py --db runtime/demo.db import examples/inbox.json
+python archive.py --db runtime/demo.db pending
+python archive.py --db runtime/demo.db draft 1 runtime/draft.json
+python archive.py --db runtime/demo.db approve examples/approved.json --reason "已核对原文时间与条件"
+python archive.py --db runtime/demo.db check
+```
+
+预期看到 31 份资料、42 条预言。对比 `runtime/draft.json` 与 `examples/approved.json` 可了解编辑应补哪些内容。这个示例库再次运行时会去重。如果希望重新演练，可改用一个新的数据库文件名。
+
+## 采集、审核、输出
+
+```bash
+python archive.py fetch
+python archive.py pending
+```
+
+默认尝试四个公开订阅源。某个源超时会继续处理其他源，最终返回 2。X 和 Reddit 默认关闭，微博可导入授权导出的 statuses JSON。设置方式见架构文档。无网络时可按 `examples/inbox.json` 准备资料，用 `python archive.py import 文件名.json` 导入。
+
+审核时用真实候选编号替换下面的 7。打开原文后用 UTF-8 编辑器补全表单，选择“批准”或“拒绝”其中一条命令。
+
+```bash
+python archive.py draft 7 runtime/form.json
+python archive.py approve runtime/form.json --reason "已核对原文和时间"
+python archive.py reject 7 --reason "只有转述，没有可追溯原帖"
+```
+
+通过审核后生成可分发文件。每次构建都会刷新 `dist/archive.js`，指定的 HTML 文件如已存在也会被替换。只读站点可单独部署 `dist/` 目录。详细设计、原始凭据和数据库都不要放入静态目录。
+
+```bash
+python archive.py check
+python archive.py build --html runtime/AI末日预言录.html
+python archive.py export runtime/release.json
+```
+
+## 项目文件
+
+| 路径 | 用途 |
+|---|---|
+| dist/ | 可直接打开的中文版网站 |
+| data/archive.json | 初始公开档案，按来源和预言拆分 |
+| data/experts.json | 发言人名录、身份与搜索别名 |
+| server.py | 投票、邮箱确认、到期通知与退订 |
+| data/feeds.json | 订阅源与可选的授权接口配置 |
+| collectors.py | RSS、Atom、X、Reddit、微博导入 |
+| archive.py | SQLite、校验、审核、变更历史与静态构建 |
+| examples/ | 真实原文的导入和审核表单示例 |
+| tests/ | Python 自动化测试与可选浏览器回归测试 |
+| docs/ | 详细设计、接入约定、运维及后续扩展 |
+
+详细说明见 [架构与操作文档](docs/AI末日预言录_架构与操作手册.md)。
