@@ -61,6 +61,12 @@ class DailyTests(unittest.TestCase):
             self.assertEqual(response,[self.row])
             self.assertEqual(waits,[3])
 
+    def test_secondary_google_feed(self):
+        google=dict(self.feed,origin='Google DeepMind')
+        verified=dict(self.row,url='https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-a/')
+        with patch('builtins.print'),patch('daily.fetch',side_effect=[ValueError(),ValueError(),[verified,self.row]]) as getter:
+            self.assertEqual(daily.get_batch(google,getter,lambda seconds:None),[verified])
+
     def test_topic_and_priority(self):
         regular=dict(self.row,url='https://openai.com/index/newer',document='AI research',published='2026-12-20')
         other=dict(self.row,url='https://openai.com/index/off',document='Dataset calendar',excerpt='AI will change')

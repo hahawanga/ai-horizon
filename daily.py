@@ -50,7 +50,7 @@ def recover(path):
             return obj
     return {'items':[]}
 
-def get_batch(conf, getter, wait):
+def read_feed(conf, getter, wait):
     for attempt in range(2):
         try:
             batch=list(getter(conf))
@@ -63,6 +63,21 @@ def get_batch(conf, getter, wait):
                 raise
             print(conf['origin'],'retry after',type(exc).__name__,flush=True)
             wait(3)
+
+def get_batch(conf, getter, wait):
+    try:
+        return read_feed(conf,getter,wait)
+    except ValueError:
+        if conf.get('origin')!='Google DeepMind' or conf.get('kind')!='feed':
+            raise
+        # An HTML error page is never interpreted as XML. Consult Google's official
+        # DeepMind category if the laboratory feed stopped returning valid entries.
+        secondary='https://blog.google/innovation-and-ai/models-and-research/google-deepmind/rss/'
+        print('Google DeepMind: checking the official Google Blog category',flush=True)
+        rows=list(getter(dict(conf,url=secondary)))
+        rows=[r for r in rows if urlsplit(r['url']).hostname in PUBLIC['Google DeepMind']]
+        if not rows:raise ValueError('empty feed')
+        return rows
 
 def refresh(db, feeds, folder, history, now=None, getter=fetch, wait=time.sleep):
     now=(now or dt.datetime.now(ZONE)).astimezone(ZONE)

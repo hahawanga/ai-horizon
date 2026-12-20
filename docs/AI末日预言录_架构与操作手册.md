@@ -49,7 +49,7 @@ flowchart TD
 
 - 工作流文件为 [.github/workflows/pages.yml](https://github.com/hahawanga/ai-horizon/blob/main/.github/workflows/pages.yml)。`17 0 * * *` 使用 UTC，对应北京时间每天 08:17。主分支推送和人工触发还会各跑一次。采用同一发布组，限制交叠发布。
 - GitHub 的计划任务可能延迟。公开仓库连续 60 天没有活动，定时工作流可能被自动停用。到 Actions 中检查工作流状态，必要时点击 Enable workflow 并手动运行一次。详见 [GitHub 定时触发说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
-- 采集失败时检查 Refresh dated primary sources 的各源结果。RSS / Atom 的瞬时异常等待 3 秒重试一次。常规 HTTP 客户端错误与限流不立即重试。其他来源继续刷新。旧链接在缓存可用时保留到超过显示期限，故障源标为“暂不可用”。可用数和更新时间以页面为准，工作流绿色不保证所有平台均返回内容。
+- 采集失败时检查 Refresh dated primary sources 的各源结果。RSS / Atom 的瞬时异常等待 3 秒重试一次。Google DeepMind 返回无效订阅内容时另查 Google 官方博客的 DeepMind 专栏。常规 HTTP 客户端错误与限流不立即重试。其他来源继续刷新。旧链接在缓存可用时保留到超过显示期限，故障源标为“暂不可用”。可用数和更新时间以页面为准，工作流绿色不保证所有平台均返回内容。
 - 构建失败不会发布失败版本。检查单元测试、数据字段、产物目录清单和 Pages 来源模式。部署权限只授予 deploy 作业。构建作业不保留 Git 写凭据，仅上传 dist。可在 GitHub 上回退有问题的提交后重新构建。
 - 需要修改来源时，同步维护 data/feeds.json、daily.py 的 PUBLIC 域名清单与主题规则。采用新标签名或第三方源时先用样本测试，防止外域链接和非 AI 文章混入。
 
@@ -554,7 +554,7 @@ python tests/run_live.py
 | 验收项 | 本版验证情况 |
 |---|---|
 | 初始档案校验 | 通过 41 条记录的 ID、来源、时间、关联和证据字段检查 |
-| 26 项 Python 用例 | 覆盖重复导入、候选隔离、事务回滚、无效字段、原链规范化、RSS 与 Atom 解析、三类社交数据解析、单源失败、重试、主题、缓存、链接过滤、导出、引用约束、名录、投票、订阅、时间边界、重试、退订和请求校验 |
+| 27 项 Python 用例 | 覆盖重复导入、候选隔离、事务回滚、无效字段、原链规范化、RSS 与 Atom 解析、三类社交数据解析、单源失败、重试、主题、缓存、链接过滤、导出、引用约束、名录、投票、订阅、时间边界、退订和请求校验 |
 | 桌面和窄屏 | 检查 320、360、390、768、1024、1280、1440 像素宽度下的页面横向溢出。目录版和离线版均完成浏览器交互测试 |
 | 采集器联网 | GitHub Actions 已完成四个公开源的在线采集和 Pages 部署。单源可用性会变化。社交平台接口未用真实凭据联调 |
 | 来源复核 | 两个受限 X 原帖与特斯拉视频按间接印证标注。原链和旁证分开，遇到登录限制时可查旁证 |
