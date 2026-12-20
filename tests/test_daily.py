@@ -74,6 +74,10 @@ class DailyTests(unittest.TestCase):
         data=self.run_job([regular,other,predicted])
         self.assertEqual([i['forecast'] for i in data['items']],[True,False])
         self.assertEqual(data['items'],self.run_job(None)['items'])
+        agenda=dict(self.row,document='Shape the future of AI',excerpt='')
+        self.assertFalse(daily.public_link(agenda,'OpenAI',self.now.date())['forecast'])
+        article=dict(agenda,url='https://openai.com/index/enterprise-ai-in-2027')
+        self.assertTrue(daily.public_link(article,'OpenAI',self.now.date())['forecast'])
 
     def test_unverified_social_never_public(self):
         self.feed.update(kind='x',origin='X')

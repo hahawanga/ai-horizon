@@ -20,7 +20,7 @@ AI = re.compile(r'\b(ai|agi|llms?|gpt|claude|gemini|openai|agents?|codex|anthrop
                 r'models?|inference|reasoning|intelligence|robotics|alphafold|lyria|'
                 r'transcription|machine learning|deep learning|nano banana)\b|人工智能|大模型|智能体',re.I)
 FORECAST = re.compile(r'\b(predict(?:s|ions?|ed)?|forecasts?|by (?:the year )?20\d\d|'
-                      r'next (?:\w+ )?(?:decade|years?)|future of|(?:ai|agents?|models?) will|'
+                      r'next (?:\w+ )?(?:decade|years?)|(?:ai|agents?|models?) will|'
                       r'within (?:\w+ )?years?)\b|未来|预测|到20\d\d年',re.I)
 MAX_DAYS = 90
 
@@ -38,7 +38,11 @@ def public_link(row, source, day):
             return None
         if not AI.search(title) or title.lower().startswith('quoting '):
             return None
+        if re.search(r'\s\d+\.\d+(?:\.\d+)?(?:[a-z]\d+)?$',title,re.I) and ' ' not in title.rsplit(' ',1)[0]:
+            return None
         potential=bool(FORECAST.search(title+' '+row.get('excerpt','')))
+        years=re.findall(r'\b(?:in|by)[ -](20\d\d)\b',title+' '+urlsplit(url).path,re.I)
+        potential=potential or any(int(y)>day_published.year for y in years)
         return {'origin':source,'published':day_published.isoformat(),'title':title,'url':url,'forecast':potential}
     except (TypeError,ValueError,AttributeError,KeyError):
         return None
