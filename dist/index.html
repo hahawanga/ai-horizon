@@ -9,6 +9,7 @@
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="style.css">
   <script src="archive.js" defer></script>
+  <script src="daily.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -17,6 +18,7 @@
     <a href="#archive" id="brand"><img src="mark.svg" alt="" width="35" height="35">奇点档案</a>
     <nav aria-label="浏览方式">
       <button data-page="archive" class="active"><i data-icon="archive"></i>预言库</button>
+      <button data-page="daily"><i data-icon="globe"></i>每日动态</button>
       <button data-page="people"><i data-icon="people"></i>人物档案</button>
       <button data-page="review"><i data-icon="check"></i>预言复盘</button>
       <button data-page="timeline"><i data-icon="timeline"></i>时间轴</button>
@@ -71,7 +73,7 @@
     <div id="bottom"></div>
   </div>
 </main>
-<footer class="wrap"><span>奇点档案 · 中文摘要不代表原作者逐字表述</span><button id="backtop">回到顶部</button></footer>
+<footer class="wrap"><span>奇点档案 · 中文摘要不代表原作者逐字表述</span><a href="https://github.com/hahawanga/ai-horizon" target="_blank" rel="noopener noreferrer">GitHub 开源项目</a><button id="backtop">回到顶部</button></footer>
 <dialog aria-labelledby="detailTitle"><div id="detail"></div></dialog>
 <div id="toast" role="status"></div>
 <noscript>请启用 JavaScript 查看本地预言档案并使用筛选。</noscript>

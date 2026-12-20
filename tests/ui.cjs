@@ -39,6 +39,8 @@ const path=require('node:path'), assert=require('node:assert/strict');
  await p.setViewportSize({width:390,height:900});await click('[data-page="archive"]');await click('#grid');
  await click('[data-topic="生存风险"]');await click('.card .title');
  assert(await p.locator('dialog .related').count()>0);await click('dialog .related');await click('#close');
+ await click('[data-page="daily"]');assert(await p.locator('#newsList').isVisible());
+ assert.equal(await p.locator('.newsItem').count(),await p.evaluate(()=>window.DAILY.items.length));
  await click('[data-page="people"]');
  await p.check('#rated');assert.equal(await count('.personBox'),4);
  await click('#peopleGrid [data-author="Sam Altman"]');

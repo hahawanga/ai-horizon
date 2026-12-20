@@ -281,3 +281,23 @@ button:disabled{opacity:.52;cursor:default}
 .mailPreview summary:hover,.mailPreview span{color:var(--accent)}
 #detail .mailPreview p{font-size:.9rem;line-height:1.65;margin:10px 0}
 .mailPreview small{color:var(--muted)}
+
+nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+nav button{flex-shrink:0}
+.dayHeader,.dayBar,.newsItem{display:flex;align-items:center;gap:16px}
+.dayHeader{justify-content:space-between;flex-wrap:wrap}
+.dayHeader a,.newsItem a{display:inline-flex;align-items:center;gap:8px}
+.dayHeader a,footer a{color:var(--accent);font-size:.93rem}
+.dayHeader svg,.newsItem svg{width:15px;height:15px;flex-shrink:0}
+#intro .dayMeta{margin:12px 0 18px;font-size:.9rem;color:var(--accent)}
+.dayBar{gap:10px;flex-wrap:wrap;margin:16px 0 25px}
+.dayBar button{padding:7px 13px;border:1px solid var(--line);border-radius:6px;font-size:.92rem}
+.dayBar button.active{color:var(--accent);border-color:var(--accent)}
+.newsItem{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:115px 165px minmax(0,1fr)}
+.newsItem b{font-size:.96rem}
+.newsItem time{color:var(--muted);font: .92rem ui-monospace,monospace}
+.newsItem a{font-size:1.06rem;line-height:1.6;overflow-wrap:anywhere;justify-content:space-between}
+.newsItem a:hover{color:var(--accent)}
+footer{flex-wrap:wrap;gap:12px}
+@media(min-width:1001px){.head{gap:clamp(15px,2.4vw,42px)}nav{gap:clamp(14px,1.6vw,25px)}}
+@media(max-width:800px){.newsItem{grid-template-columns:110px auto;gap:8px 14px}.newsItem a{grid-column:1/-1}.dayHeader{gap:8px}.dayHeader a{font-size:.88rem}}

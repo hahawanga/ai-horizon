@@ -278,6 +278,8 @@ def bundle(snapshot_data,folder,standalone=None):
         html=(dist/'index.html').read_text('utf-8').replace('mark.svg',mark)
         html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
         html=html.replace('<script src="archive.js" defer></script>','').replace('<script src="app.js" defer></script>','')
+        public=(dist/'daily.js').read_text('utf8')
+        html=html.replace('<script src="daily.js" defer></script>','<script>'+public+'</script>')
         app=(dist/'app.js').read_text('utf-8')
         html=html.replace('</body>','<script>'+js+'</script><script>'+app+'</script></body>')
         write(standalone,html)

@@ -92,7 +92,25 @@ function profile(name){
  $('scorePanel').innerHTML='<div class="scoreFocus"><strong>'+recordText(name)+'</strong><span>全部 '+a.count+' 条 · '+a.hit+' 条命中 · '+a.miss+' 条未命中 · '+a.other+' 条不计分</span></div><button class="border" id="rules">计分说明</button>';
  $('order').value='最新发布';visible=data.length;render();
 }
+function dailyView(){
+ const d=window.DAILY||{items:[],sources:[]}, count=d.sources.filter(s=>s.ok).length;
+ const format=v=>esc((v||'').slice(0,16).replace('T',' '));
+ const meta=d.checked?'最近采集 '+format(d.checked)+'（北京时间） · '+count+' / '+d.sources.length+' 个公开源可用':'本地快照 · 联网采集后展示最近更新';
+ const stale=d.checked&&!count?'<p class="stale">此次没有成功获取数据。'+(d.lastSuccess?'上次成功采集于 '+format(d.lastSuccess)+'。':'')+'</p>':'';
+ $('intro').innerHTML='<div class="dayHeader"><h1>每日动态</h1>'+external('https://github.com/hahawanga/ai-horizon','开源项目')+'</div><p>每天北京时间 08:00 计划更新，保留近 90 天的官方与技术作者文章。此处列出原文线索，核验后再计入预言库。</p>'+
+ '<p class="dayMeta">'+meta+'</p>'+stale+'<div class="dayBar"><button class="active" data-feed="">全部来源</button>'+
+ d.sources.map(s=>'<button data-feed="'+esc(s.origin)+'">'+esc(s.origin)+(s.ok?'':' · 暂不可用')+'</button>').join('')+'</div><div id="newsList"></div>';
+ const run=origin=>{
+  const rows=d.items.filter(item=>!origin||item.origin===origin);
+  $('newsList').innerHTML=rows.length?rows.map(item=>'<article class="newsItem"><time>'+esc(item.published)+'</time><b>'+esc(item.origin)+'</b>'+external(item.url,item.title)+'</article>').join(''):
+   '<div class="empty"><h2>暂无近期原文</h2><p>可先查看经过核验的预测和来源。</p><button class="border" data-page="archive">查看预言库</button></div>';
+  document.querySelectorAll('[data-feed]').forEach(el=>{el.classList.toggle('active',el.dataset.feed===origin);el.setAttribute('aria-pressed',String(el.dataset.feed===origin))});
+ };
+ document.querySelectorAll('[data-feed]').forEach(el=>el.onclick=()=>run(el.dataset.feed));run('');
+}
+
 function archiveIntro(p){
+ if(p==='daily')return dailyView();
  if(p==='people'){
   $('intro').innerHTML='<h1>人物档案</h1><p>查看某位人物的全部收录发言。成功率 = 已实现 ÷（已实现 ＋ 到期未实现），按本站可判定的个人预测计算。</p>'+
     '<p>部分实现、证据不足、概率预测、情景与机构资料不计分。少于 5 条计分样本时标注小样本。投票不影响核验结论。</p>'+
@@ -111,7 +129,7 @@ function setResult(v){
  if(page!=='review')go('review');
  $('result').value=v;visible=data.length;render()
 }
-let live=false,canMail=false,checking=location.protocol.startsWith('http'),totals={},visitor='',localVotes={};
+let live=false,canMail=false,checking=location.protocol.startsWith('http')&&!location.hostname.endsWith('.github.io'),totals={},visitor='',localVotes={};
 try{
  visitor=localStorage.getItem('ai:visitor')||'';
  localVotes=JSON.parse(localStorage.getItem('ai:votes')||'{}')||{};
@@ -145,7 +163,7 @@ function reminder(d){
  const day=reminderDay(d);
  return '<section id="reminder"><h3>'+svg('bell')+'到期提醒</h3><p>北京时间 '+day+' 09:00 起提醒。'+(d.deadline?'日期按发言日或发布日期推算。':'按观察窗口末年结束后的次日提醒。')+'</p>'+
    (canMail?'<form id="mailform"><label>接收提醒的邮箱<input id="mailAddress" name="email" type="email" required maxlength="254" placeholder="name@example.com" autocomplete="email"></label><label class="consent"><input required type="checkbox" id="consent">我同意仅为本条预言保存邮箱、关联本浏览器的选择并发送确认及到期邮件，可随时退订。</label><button type="submit" class="primary">发送确认邮件</button><small>请在 24 小时内确认，未确认的邮箱届时清除。到期尚无定论时，最多再等一年并在明确后补发一次。发出最终结果 30 天后清除邮箱。</small><p id="mailMsg" role="status"></p></form>':
-   '<p class="fine">'+(checking?'正在检查通知服务。':live?'当前服务器未配置邮件。':'离线状态不会收集邮箱。')+'可下载日历文件，导入后由日历应用提醒。</p>')+
+   '<p class="fine">'+(checking?'正在检查通知服务。':live?'当前服务器未配置邮件。':'静态版不收集邮箱。')+'可下载日历文件，导入后由日历应用提醒。</p>')+
    '<button class="border" id="ics">'+svg('calendar')+'下载日历提醒</button>'+
    '<details class="mailPreview"><summary>查看到期邮件示例</summary><p>示例预览 · 不会发送邮件</p><b>'+esc(d.title)+'</b><p>'+esc(S[d.source].author)+' · '+stamp(S[d.source])+'</p><p>你到期前的选择　<span data-preview="'+d.id+'">'+previewVote(d.id)+'</span></p><p>编辑核验　到期待核验</p><p>点击邮件中的预言链接，查看最新证据，并选择“实现了”“部分实现”“未实现”或“不确定”。</p><small>此处用当前选择举例。实际邮件包含原文、核验进展与退订链接。</small></details></section>';
 }
@@ -305,14 +323,14 @@ function render(){
  const blank=page==='saved'&&!saved.size;
  $('results').innerHTML=!items.length?'<div class="empty">'+svg(blank?'bookmark':'search')+'<h2>'+(blank?'还没有收藏':'没有符合条件的预言')+'</h2><p>'+(blank?'使用预言卡片右上角的书签保存感兴趣的预言。':'可以减少筛选条件，或使用更短的关键词。')+'</p><button class="border" '+(blank?'data-page="archive">浏览预言库':'data-clear>清除筛选')+'</button></div>':
  cards?'<div class="cards '+layout+'">'+items.slice(0,visible).map(card).join('')+'</div>':page==='timeline'?timeline(items):sources(items);
- if(page==='people'){$('results').innerHTML='';return}
+ if(page==='people'||page==='daily'){$('results').innerHTML='';return}
  if(cards&&items.length)$('bottom').innerHTML=(items.length>visible?'<button class="border" id="load">加载更多</button>':'')+'<span>已显示 '+Math.min(visible,items.length)+' / '+items.length+' 条</span>';
 }
 function clearFilters(){
  topic='全部预言';for(let id of [...controls,'query','order'])$(id).value='';visible=12;render()
 }
 function go(p){
- page=p;$('filters').hidden=p==='people'; $('authorLabel').hidden=p==='person';const a=p==='archive',t=p==='timeline',s=p==='sources';
+ page=p;$('filters').hidden=p==='people'||p==='daily'; $('authorLabel').hidden=p==='person';const a=p==='archive',t=p==='timeline',s=p==='sources';
  $('hero').hidden=!a;$('intro').hidden=a;
  $('intro').innerHTML=a?'':'<h1>'+({timeline:'时间轴',sources:'来源索引',saved:'我的收藏',person:'人物档案',people:'人物档案',review:'预言复盘'})[p]+'</h1><p>'+(t?'按预测窗口末年或发布年排列。选择某个预测年份时，同时显示该年覆盖的跨年预言。':s?'按原始文献和帖子归集预言。相同作者的多次发言独立保留。':'收藏保存在当前浏览器。可在更多筛选中导出当前结果。')+'</p>'+(t?'<div class="switch"><button data-mode="target">预测时间</button><button data-mode="pub">发布时间</button></div>':'');
  $('layout').hidden=t||s;document.querySelector('.sort').hidden=t;
@@ -394,7 +412,7 @@ document.addEventListener('click',e=>{
  }
 });
 for(const id of [...controls,'order','query'])$(id).addEventListener(id==='query'?'input':'change',()=>{visible=12;render()});
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();(page==='people'?$('findPerson'):$('query')).focus()}});
+document.addEventListener('keydown',e=>{if(page!=='daily'&&e.key==='/'&&!dialog.open&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();(page==='people'?$('findPerson'):$('query')).focus()}});
 go('archive');
 loadCommunity();
 document.querySelector('#facts > span:last-child').dataset.short=asOf.replaceAll('-', '.');

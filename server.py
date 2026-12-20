@@ -21,7 +21,7 @@ from contextlib import contextmanager
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT/'dist'
 ZONE = dt.timezone(dt.timedelta(hours=8))
-STATIC = {'index.html':'text/html; charset=utf-8','style.css':'text/css; charset=utf-8',
+STATIC = {'daily.js':'text/javascript; charset=utf-8','index.html':'text/html; charset=utf-8','style.css':'text/css; charset=utf-8',
           'app.js':'text/javascript; charset=utf-8','archive.js':'text/javascript; charset=utf-8',
           'eclipse.webp':'image/webp','mark.svg':'image/svg+xml'}
 CLOSED = {'已实现','到期未实现'}

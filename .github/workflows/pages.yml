@@ -1,0 +1,59 @@
+name: Daily archive and Pages
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-horizon-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test the public archive
+        run: |
+          python -m unittest discover -s tests
+          python archive.py check
+          python archive.py build
+      - name: Restore recent public links
+        uses: actions/cache@v5
+        with:
+          path: runtime/daily-public.json
+          key: links-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: links-v1-
+      - name: Refresh dated primary sources
+        run: |
+          python daily.py
+          python archive.py due
+          python -c "from pathlib import Path; assert {p.name for p in Path('dist').iterdir()} == {'daily.js','index.html','archive.js','app.js','mark.svg','style.css','eclipse.webp'}"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
