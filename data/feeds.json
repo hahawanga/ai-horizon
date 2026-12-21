@@ -24,6 +24,48 @@
     "url": "https://simonwillison.net/atom/everything/"
   },
   {
+    "kind": "feed",
+    "origin": "Elad Gil",
+    "channel": "个人博客",
+    "url": "https://blog.eladgil.com/feed"
+  },
+  {
+    "kind": "feed",
+    "origin": "Sebastian Raschka",
+    "channel": "个人博客",
+    "url": "https://magazine.sebastianraschka.com/feed"
+  },
+  {
+    "kind": "feed",
+    "origin": "Lilian Weng",
+    "channel": "个人博客",
+    "url": "https://lilianweng.github.io/index.xml"
+  },
+  {
+    "kind": "feed",
+    "origin": "Latent Space",
+    "channel": "聚合线索",
+    "url": "https://latent.space/feeds/news.xml"
+  },
+  {
+    "kind": "feed",
+    "origin": "Techmeme",
+    "channel": "聚合线索",
+    "url": "https://www.techmeme.com/feed.xml"
+  },
+  {
+    "kind": "digest",
+    "origin": "Winter Research",
+    "channel": "聚合线索",
+    "url": "https://app.winterresearch.com/b/ai"
+  },
+  {
+    "kind": "digest",
+    "origin": "XWorkMind",
+    "channel": "聚合线索",
+    "url": "https://xworkmind.com/zh-CN/rankings/articles?sort=likes&zone=overseas"
+  },
+  {
     "kind": "x",
     "origin": "X",
     "channel": "X",

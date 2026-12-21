@@ -51,6 +51,7 @@ jobs:
           python -c "from pathlib import Path; html=Path('dist/offline.html').read_text(encoding='utf-8'); assert all(token in html for token in ['window.I18n =', 'ai:language', 'languageName', 'window.DAILY=', 'window.ARCHIVE'])"
           # Ship the page and its data together, even across mixed CDN cache ages.
           cp dist/offline.html dist/index.html
+          python -c "from pathlib import Path; from daily import publish_feeds; publish_feeds(Path('dist'))"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

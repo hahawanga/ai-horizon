@@ -50,8 +50,8 @@ def record(url, author, published, title, excerpt, conf):
                 excerpt=text[:600], origin=conf['origin'], channel=conf['channel'])
 
 
-def parse_feed(blob, conf):
-    if len(blob)>LIMIT or b'<!DOCTYPE' in blob.upper() or b'<!ENTITY' in blob.upper() or b'\0' in blob:
+def parse_feed(blob, conf, limit=LIMIT):
+    if len(blob)>limit or b'<!DOCTYPE' in blob.upper() or b'<!ENTITY' in blob.upper() or b'\0' in blob:
         raise ValueError('仅接受限定大小、无 DTD 的常规 XML')
     root = ET.fromstring(blob)
     if root.tag.split('}')[-1].lower() not in ('rss','feed','rdf'):
@@ -120,6 +120,10 @@ class NoRedirect(request.HTTPRedirectHandler):
 
 def fetch(conf):
     kind=conf['kind']
+    if kind in ('feed','digest'):
+        from discovery import SITES, BLOGS, read_public
+        if conf['origin'] in SITES or conf['origin'] in BLOGS:
+            return read_public(conf)
     headers={'User-Agent':'ForecastArchive/1.0 (curated feed reader)'}
     if kind=='feed':
         headers['Accept']='application/rss+xml, application/atom+xml, application/xml, text/xml, */*'

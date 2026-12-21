@@ -101,8 +101,8 @@ function dailyView(){
  '<p class="dayMeta">'+meta+'</p>'+stale+'<div class="dayBar"><button class="active" data-feed="">全部来源</button>'+
  d.sources.map(s=>'<button data-feed="'+esc(s.origin)+'">'+esc(s.origin)+(s.ok?'':' · 暂不可用')+'</button>').join('')+'</div><div id="newsList"></div>';
  const run=origin=>{
-  const rows=d.items.filter(item=>!origin||item.origin===origin);
-  $('newsList').innerHTML=rows.length?rows.map(item=>'<article class="newsItem"><time>'+esc(item.published)+'</time><b>'+esc(item.origin)+(item.forecast?'<span class="forecastMark">预测线索</span>':'')+'</b>'+'<span class="headline" data-original>'+external(item.url,item.title)+'</span>'+'</article>').join(''):
+  const rows=d.items.filter(item=>!origin||item.origin===origin||(item.via||[]).includes(origin));
+  $('newsList').innerHTML=rows.length?rows.map(item=>'<article class="newsItem"><time>'+esc(item.published)+'</time><b>'+esc([item.origin,...(item.via||[])].join(' · '))+(item.forecast?'<span class="forecastMark">预测线索</span>':'')+'</b>'+'<span class="headline" data-original>'+external(item.url,item.title)+(item.related?' · '+external(item.related,'X'):'')+'</span>'+'</article>').join(''):
    '<div class="empty"><h2>暂无近期原文</h2><p>可先查看经过核验的预测和来源。</p><button class="border" data-page="archive">查看预言库</button></div>';
   document.querySelectorAll('[data-feed]').forEach(el=>{el.classList.toggle('active',el.dataset.feed===origin);el.setAttribute('aria-pressed',String(el.dataset.feed===origin))});
  };

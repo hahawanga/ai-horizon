@@ -14,7 +14,7 @@ from collectors import canonical, valid_url, fetch, SIGNAL, weibo_export
 
 BASE = Path(__file__).resolve().parent
 DB = BASE / 'runtime' / 'editor-v2.db'
-CHANNELS = ('前沿实验室','互联网公司','原始访谈','个人博客','研究机构','X','Reddit','微博')
+CHANNELS = ('前沿实验室','互联网公司','原始访谈','个人博客','研究机构','X','Reddit','微博','聚合线索')
 TOPICS = ('就业冲击','技术突破','生存风险','安全隐患','社会变革')
 TYPES = ('风险预警','个人预测','机构预测','情景推演','产品预告','概率预测','研究调查','趋势外推','企业目标')
 VERDICTS = ('已实现','部分实现','证据不足','到期未实现')

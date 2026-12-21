@@ -12,7 +12,7 @@
 
 ## 每天自动更新
 
-GitHub Actions 计划于北京时间每天 08:17 执行，主分支更新或手动运行也会触发。公开站由 GitHub Pages 托管，无需自行维护服务器。采集 OpenAI、Google DeepMind、Sam Altman 和 Simon Willison 四个公开源，展示近 90 天的相关原文标题和链接。有预测措辞的文章优先。某个源暂时不可用时会显示状态，并尽量保留公开缓存中的近期链接。平台调度可能延迟，连续 60 天无仓库活动时需检查定时工作流是否被停用。
+GitHub Actions 计划于北京时间每天 08:17 执行，主分支更新或手动运行也会触发。公开站由 GitHub Pages 托管，无需自行维护服务器。采集实验室、科技人物博客、新闻订阅与公开 X 链接，展示近 90 天的相关原文标题和链接。有预测措辞的文章优先。某个源暂时不可用时会显示状态，并尽量保留公开缓存中的近期链接。平台调度可能延迟，连续 60 天无仓库活动时需检查定时工作流是否被停用。
 
 “每日动态”在构建时刷新，人工核验记录的发布日期单独显示。自动采集不直接修改人物成功率。微博导入可在独立运行环境中配置。
 
@@ -85,7 +85,7 @@ python archive.py fetch
 python archive.py pending
 ```
 
-fetch 默认尝试四个公开订阅源，候选留在本机。需要生成“每日动态”时运行 `python daily.py`。某个源超时会继续处理其他源，最终返回 2。X 和 Reddit 默认关闭，微博可导入授权导出的 statuses JSON。设置方式见架构文档。无网络时可按 `examples/inbox.json` 准备资料，用 `python archive.py import 文件名.json` 导入。
+fetch 默认尝试 data/feeds.json 中启用的公开源，候选留在本机。需要生成“每日动态”时运行 `python daily.py`。某个源超时会继续处理其他源，最终返回 2。X 和 Reddit 默认关闭，微博可导入授权导出的 statuses JSON。设置方式见架构文档。无网络时可按 `examples/inbox.json` 准备资料，用 `python archive.py import 文件名.json` 导入。
 
 审核时用真实候选编号替换下面的 7。打开原文后用 UTF-8 编辑器补全表单，选择“批准”或“拒绝”其中一条命令。
 
@@ -123,11 +123,19 @@ python archive.py export runtime/release.json
 
 详细说明见 [架构与操作文档](docs/AI末日预言录_架构与操作手册.md)。
 
+## 每日动态的来源与复核
+
+- 在原有 OpenAI、Google DeepMind、Sam Altman 和 Simon Willison 之外，订阅 [Elad Gil](https://blog.eladgil.com/)、[Sebastian Raschka](https://magazine.sebastianraschka.com/) 和 [Lilian Weng](https://lilianweng.github.io/)。没有近 90 天相关更新的作者可能暂时没有条目。
+- [Latent Space](https://latent.space/feeds/) 和 [Techmeme](https://www.techmeme.com/) 提供新闻链接。程序从订阅正文中提取允许名单内的 X 链接，保留新闻和原帖各自的日期。
+- [Winter Research](https://app.winterresearch.com/b/ai) 与 [XWorkMind](https://xworkmind.com/zh-CN/rankings/articles?sort=likes&zone=overseas) 仅检查公开页面和 robots.txt，不使用登录凭证、付费接口或绕过访问限制。日报中一组摘要可能对应多篇原帖，因此仅发布账号和链接。榜单仅使用可配对的长文标题与作者。来源不可用时保留近期缓存。
+- discovery.py 管理白名单和人工核对过的跨平台同文关系。X 日期取自帖子 ID 的 UTC 时间。相同 URL 和已核对的跨平台文章在全部来源中仅显示一次，点击任一相关来源标签仍能找到。预测措辞只用于排序，发布正式预测前须回到原始发言确认人物、时间、指标与期限。
+- 默认无需 X 密钥。直接搜索 X 和 Reddit 是单独的可选流程。各站收录范围、时效和访问限制不同，不能保证覆盖每一条发言。
+
 ## 服务器同步 GitHub Pages
 
 工作流每天采集一次。可选的 X 和 Reddit 采集使用仓库 Actions Secrets 中的 X_BEARER_TOKEN、REDDIT_ACCESS_TOKEN 和 REDDIT_USER_AGENT。仅在准备好平台授权及 API 费用预算后设置。Reddit 令牌需要在过期前自行轮换。缺少凭据时跳过对应平台。社交线索仅展示允许账号的链接、署名和日期。不会自动计分。
 
-服务器可使用 deploy/ai-horizon-sync.service 和同名 timer 代替服务器本地采集任务。按手册安装 Web 服务后将这两个文件放入 /etc/systemd/system，执行以下命令。避免同时启用 daily.timer。程序从本项目的 GitHub Pages 读取 daily.js，解析并校验 JSON 后原子更新本机文件，失败时保留原内容。每小时第 05、35 分钟检查更新，投票数据库不会上传。代码和人工档案变更需另行更新服务器版本。分叉项目请修改 sync_pages.py 的 URL。
+服务器可使用 deploy/ai-horizon-sync.service 和同名 timer 代替服务器本地采集任务。按手册安装 Web 服务后将这两个文件放入 /etc/systemd/system，执行以下命令。避免同时启用 daily.timer。程序从本项目的 GitHub Pages 读取 daily-v2.js（旧版 daily.js 继续提供兼容数据），解析并校验 JSON 后原子更新本机文件，失败时保留原内容。每小时第 05、35 分钟检查更新，投票数据库不会上传。代码和人工档案变更需另行更新服务器版本。分叉项目请修改 sync_pages.py 的 URL。
 
 ```sh
 systemctl daemon-reload
