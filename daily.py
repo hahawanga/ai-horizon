@@ -83,7 +83,7 @@ def get_batch(conf, getter, wait):
         if not rows:raise ValueError('empty feed')
         return rows
 
-def refresh(db, feeds, folder, history, now=None, getter=fetch, wait=time.sleep):
+def refresh(db, feeds, folder, history, now=None, getter=fetch, wait=time.sleep, social=False):
     now=(now or dt.datetime.now(ZONE)).astimezone(ZONE)
     day=now.date()
     old=recover(history)
@@ -134,6 +134,9 @@ def refresh(db, feeds, folder, history, now=None, getter=fetch, wait=time.sleep)
             'sources':status,'items':sorted(out,key=lambda r:(r['forecast'],r['published']),reverse=True)}
     archive.snapshot(db)
     archive.write(history,archive.dump(result))
+    if social and success:
+        from social_links import append_social
+        append_social(result,feeds,day)
     archive.write(folder/'daily.js','window.DAILY='+archive.dump(result).replace('<',r'\u003c')+';\n')
     print('Public feeds:',success,'/',len(status),'items:',len(out),'new candidates:',new_count)
     if len(status)>success:
@@ -146,10 +149,11 @@ def main():
     p.add_argument('--feeds',type=Path,default=archive.BASE/'data/feeds.json')
     p.add_argument('--history',type=Path,default=archive.BASE/'runtime'/'daily-public.json')
     p.add_argument('--output',type=Path,default=archive.BASE/'dist')
+    p.add_argument('--social-links',action='store_true')
     args=p.parse_args()
     db=archive.connect(args.db)
     try:
-        result=refresh(db,archive.read(args.feeds),args.output,args.history)
+        result=refresh(db,archive.read(args.feeds),args.output,args.history,social=args.social_links)
         if not any(s['ok'] for s in result['sources']):
             print('::warning::No successful public feed response. Check source access.')
     finally:

@@ -1,0 +1,18 @@
+[Unit]
+Description=Synchronize validated public AI Horizon metadata
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=ai-horizon
+Group=ai-horizon
+WorkingDirectory=/opt/ai-horizon
+StateDirectory=ai-horizon
+StateDirectoryMode=0700
+Environment=DAILY_FILE=/var/lib/ai-horizon/public/daily.js
+ExecStart=/opt/ai-horizon/.venv/bin/python -B sync_pages.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077

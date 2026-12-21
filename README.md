@@ -14,7 +14,7 @@
 
 GitHub Actions 计划于北京时间每天 08:17 执行，主分支更新或手动运行也会触发。公开站由 GitHub Pages 托管，无需自行维护服务器。采集 OpenAI、Google DeepMind、Sam Altman 和 Simon Willison 四个公开源，展示近 90 天的相关原文标题和链接。有预测措辞的文章优先。某个源暂时不可用时会显示状态，并尽量保留公开缓存中的近期链接。平台调度可能延迟，连续 60 天无仓库活动时需检查定时工作流是否被停用。
 
-“每日动态”在构建时刷新，人工核验记录的发布日期单独显示。自动采集不直接修改人物成功率。X、Reddit 的授权搜索和微博导入可在独立运行环境中配置，公开站不包含平台密钥。
+“每日动态”在构建时刷新，人工核验记录的发布日期单独显示。自动采集不直接修改人物成功率。微博导入可在独立运行环境中配置。
 
 | 方式 | 可用功能 |
 |---|---|
@@ -122,3 +122,16 @@ python archive.py export runtime/release.json
 | docs/ | 详细设计、接入约定、运维及后续扩展 |
 
 详细说明见 [架构与操作文档](docs/AI末日预言录_架构与操作手册.md)。
+
+## 服务器同步 GitHub Pages
+
+工作流每天采集一次。可选的 X 和 Reddit 采集使用仓库 Actions Secrets 中的 X_BEARER_TOKEN、REDDIT_ACCESS_TOKEN 和 REDDIT_USER_AGENT。仅在准备好平台授权及 API 费用预算后设置。Reddit 令牌需要在过期前自行轮换。缺少凭据时跳过对应平台。社交线索仅展示允许账号的链接、署名和日期。不会自动计分。
+
+服务器可使用 deploy/ai-horizon-sync.service 和同名 timer 代替服务器本地采集任务。按手册安装 Web 服务后将这两个文件放入 /etc/systemd/system，执行以下命令。避免同时启用 daily.timer。程序从本项目的 GitHub Pages 读取 daily.js，解析并校验 JSON 后原子更新本机文件，失败时保留原内容。每小时第 05、35 分钟检查更新，投票数据库不会上传。代码和人工档案变更需另行更新服务器版本。分叉项目请修改 sync_pages.py 的 URL。
+
+```sh
+systemctl daemon-reload
+systemctl enable --now ai-horizon-sync.timer
+systemctl start ai-horizon-sync.service
+journalctl -u ai-horizon-sync.service -n 10
+```

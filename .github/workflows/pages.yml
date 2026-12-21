@@ -38,8 +38,12 @@ jobs:
           key: links-v3-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: links-v3-
       - name: Refresh dated primary sources
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          REDDIT_ACCESS_TOKEN: ${{ secrets.REDDIT_ACCESS_TOKEN }}
+          REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
         run: |
-          python daily.py
+          python daily.py --social-links
           python archive.py due
           python -c "import json; from pathlib import Path; data=json.loads(Path('runtime/daily-public.json').read_text()); print('Public article links',len(data['items']),'possible forecasts',sum(x['forecast'] for x in data['items']))"
           python -c "from pathlib import Path; assert {p.name for p in Path('dist').iterdir()} == {'daily.js','index.html','archive.js','app.js','i18n.js','mark.svg','style.css','eclipse.webp'}"
