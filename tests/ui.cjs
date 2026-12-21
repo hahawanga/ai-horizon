@@ -5,7 +5,7 @@ const path=require('node:path'), assert=require('node:assert/strict');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined});
  try{
- const p=await browser.newPage(); const errors=[];
+ const p=await browser.newPage({locale:'zh-CN'}); const errors=[];
  p.on('pageerror',e=>errors.push(e.message));
  await p.goto(pathToFileURL(path.resolve(process.argv[2]||'dist/index.html')).href);
  const click=s=>p.locator(s).first().click({timeout:3000});

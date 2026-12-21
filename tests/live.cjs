@@ -9,7 +9,7 @@ async function letter(n){
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined});
  try{
-  const a=await browser.newPage(),b=await browser.newPage({viewport:{width:375,height:900}}),errors=[];
+  const a=await browser.newPage({locale:'zh-CN'}),b=await browser.newPage({locale:'zh-CN',viewport:{width:375,height:900}}),errors=[];
   for(const p of [a,b]){
    p.setDefaultTimeout(5000);
    p.on('pageerror',e=>errors.push(e.message));

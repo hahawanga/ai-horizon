@@ -280,7 +280,8 @@ def bundle(snapshot_data,folder,standalone=None):
         html=html.replace('<script src="archive.js" defer></script>','').replace('<script src="app.js" defer></script>','')
         public=(dist/'daily.js').read_text('utf8')
         html=html.replace('<script src="daily.js" defer></script>','<script>'+public+'</script>')
-        app=(dist/'app.js').read_text('utf-8')
+        html=html.replace('<script src="i18n.js" defer></script>','')
+        app=(dist/'i18n.js').read_text('utf-8')+'\n'+(dist/'app.js').read_text('utf-8')
         html=html.replace('</body>','<script>'+js+'</script><script>'+app+'</script></body>')
         write(standalone,html)
 

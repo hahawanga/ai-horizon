@@ -50,7 +50,7 @@ try{
 }catch{}
 const controls=['target','author','channel','result','published','kind','proof','mine'];
 const bind=(id,first,values)=>{
- $(id).innerHTML='<option value="">'+first+'</option>'+values.map(x=>'<option>'+esc(x)+'</option>').join('');
+ $(id).innerHTML='<option value="">'+first+'</option>'+values.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
 };
 const profiles=window.ARCHIVE.profiles;
 const names=Object.keys(profiles);
@@ -74,7 +74,7 @@ const recordText=name=>{
 };
 function directory(){
  const q=$('findPerson').value.trim().toLowerCase(),group=$('chooseGroup').value;
- let people=names.filter(k=>(!group||profiles[k].group===group)&&[k,profiles[k].alias,profiles[k].role].join(' ').toLowerCase().includes(q));
+ let people=names.filter(k=>(!group||profiles[k].group===group)&&[k,profiles[k].alias,profiles[k].role,I18n.keywords(k,profiles[k].role)].join(' ').toLowerCase().includes(q));
  if($('rated').checked)people=people.filter(k=>score(k).n>0);
  $('peopleGrid').innerHTML=people.map(name=>{
    const a=profiles[name],r=score(name);
@@ -102,7 +102,7 @@ function dailyView(){
  d.sources.map(s=>'<button data-feed="'+esc(s.origin)+'">'+esc(s.origin)+(s.ok?'':' · 暂不可用')+'</button>').join('')+'</div><div id="newsList"></div>';
  const run=origin=>{
   const rows=d.items.filter(item=>!origin||item.origin===origin);
-  $('newsList').innerHTML=rows.length?rows.map(item=>'<article class="newsItem"><time>'+esc(item.published)+'</time><b>'+esc(item.origin)+(item.forecast?'<span class="forecastMark">预测线索</span>':'')+'</b>'+external(item.url,item.title)+'</article>').join(''):
+  $('newsList').innerHTML=rows.length?rows.map(item=>'<article class="newsItem"><time>'+esc(item.published)+'</time><b>'+esc(item.origin)+(item.forecast?'<span class="forecastMark">预测线索</span>':'')+'</b>'+'<span class="headline" data-original>'+external(item.url,item.title)+'</span>'+'</article>').join(''):
    '<div class="empty"><h2>暂无近期原文</h2><p>可先查看经过核验的预测和来源。</p><button class="border" data-page="archive">查看预言库</button></div>';
   document.querySelectorAll('[data-feed]').forEach(el=>{el.classList.toggle('active',el.dataset.feed===origin);el.setAttribute('aria-pressed',String(el.dataset.feed===origin))});
  };
@@ -114,13 +114,13 @@ function archiveIntro(p){
  if(p==='people'){
   $('intro').innerHTML='<h1>人物档案</h1><p>查看某位人物的全部收录发言。成功率 = 已实现 ÷（已实现 ＋ 到期未实现），按本站可判定的个人预测计算。</p>'+
     '<p>部分实现、证据不足、概率预测、情景与机构资料不计分。少于 5 条计分样本时标注小样本。投票不影响核验结论。</p>'+
-    '<div class="dirTools"><label class="search">'+svg('search')+'<input id="findPerson" aria-label="查找人物" type="search" placeholder="输入姓名、别名或机构"></label><label class="border"><select id="chooseGroup" aria-label="身份类别"><option value="">全部身份</option><option>大模型与 AI</option><option>科技企业领袖</option><option>机构与联合研究</option></select></label><label><input type="checkbox" id="rated"> 只看有成绩的人物</label></div><div id="peopleGrid"></div>';
+    '<div class="dirTools"><label class="search">'+svg('search')+'<input id="findPerson" aria-label="查找人物" type="search" placeholder="输入姓名、别名或机构"></label><label class="border"><select id="chooseGroup" aria-label="身份类别"><option value="">全部身份</option><option value="大模型与 AI">大模型与 AI</option><option value="科技企业领袖">科技企业领袖</option><option value="机构与联合研究">机构与联合研究</option></select></label><label><input type="checkbox" id="rated"> 只看有成绩的人物</label></div><div id="peopleGrid"></div>';
   for(const id of ['findPerson','chooseGroup','rated'])$(id).addEventListener('input',directory);
   directory();
  }
  if(p==='review'){
   const options=['已实现','到期未实现','部分实现','证据不足','到期待核验'];
-  $('intro').innerHTML='<h1>预言复盘</h1><p>证据更新至 '+esc(asOf)+'。到期状态按北京时间计算，点击卡片查看核验依据和原文。</p><div id="resultQuick">'+['',...options].map(v=>'<button data-verdict="'+v+'">'+(v||'全部复盘')+' <b>'+data.filter(d=>v?status(d)===v:reviewable(d)).length+'</b></button>').join('')+'</div>';
+  $('intro').innerHTML='<h1>预言复盘</h1><p>证据更新至 '+esc(asOf)+' · 到期状态按北京时间计算，点击卡片查看核验依据和原文。</p><div id="resultQuick">'+['',...options].map(v=>'<button data-verdict="'+v+'">'+(v||'全部复盘')+' <b>'+data.filter(d=>v?status(d)===v:reviewable(d)).length+'</b></button>').join('')+'</div>';
   visible=data.length;
  }
 }
@@ -194,18 +194,18 @@ function calendar(d){
  const fix=v=>String(v).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[;,]/g,'\\$&');
  const choice=myChoice(d.id,'belief');
  const pageURL=live?location.origin+'/#claim/'+d.id:S[d.source].url;
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AI Forecast Archive//Reminder//ZH','BEGIN:VEVENT','UID:'+d.id+'-'+when+'@forecast.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z'),'DTSTART:'+when+'T010000Z','DTEND:'+when+'T011500Z','SUMMARY:'+fix('复核预言 · '+d.title),'DESCRIPTION:'+fix(S[d.source].author+' · '+d.when+'\n创建提醒时的投票：'+({yes:'相信',no:'不相信'}[choice]||'未投票')+'\n核验方法：'+d.check+'\n原文：'+S[d.source].url+'\n查看：'+pageURL),'URL:'+pageURL,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:AI forecast review','END:VALARM','END:VEVENT','END:VCALENDAR'];
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AI Forecast Archive//Reminder//ZH','BEGIN:VEVENT','UID:'+d.id+'-'+when+'@forecast.local','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z'),'DTSTART:'+when+'T010000Z','DTEND:'+when+'T011500Z','SUMMARY:'+fix(I18n.t('复核预言')+' · '+I18n.t(d.title)),'DESCRIPTION:'+fix(I18n.international?[I18n.t(S[d.source].author),I18n.t('我的投票')+' · '+I18n.t(previewVote(d.id)),S[d.source].url,pageURL].join('\n'):S[d.source].author+' · '+d.when+'\n创建提醒时的投票：'+({yes:'相信',no:'不相信'}[choice]||'未投票')+'\n核验方法：'+d.check+'\n原文：'+S[d.source].url+'\n查看：'+pageURL),'URL:'+pageURL,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:AI forecast review','END:VALARM','END:VEVENT','END:VCALENDAR'];
  const enc=new TextEncoder();
  const fold=line=>{let row='',out='';for(const c of line){if(enc.encode(row+c).length>74){out+=row+'\r\n ';row=''}row+=c}return out+row};
  const href=URL.createObjectURL(new Blob([lines.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));
- const a=document.createElement('a');a.href=href;a.download='AI提醒-'+d.id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(href),8000)
+ const a=document.createElement('a');a.href=href;a.download=(I18n.international?'AI-reminder-':'AI提醒-')+d.id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(href),8000)
 }
 document.addEventListener('submit',async e=>{
  if(e.target.id!=='mailform')return;
  e.preventDefault();
  const button=e.target.querySelector('button'),msg=$('mailMsg');button.disabled=true;
  try{const v=await api('subscribe',{id:active,email:$('mailAddress').value,consent:$('consent').checked});msg.textContent=v.message;e.target.reset()}
- catch(err){msg.textContent=err.message||'请求失败，请稍后再试。'}
+ catch(err){msg.textContent=I18n.international&&I18n.t(err.message)===err.message?'请求失败，请稍后再试。':err.message||'请求失败，请稍后再试。'}
  finally{button.disabled=false}
 });
 function route(){
@@ -220,7 +220,7 @@ function route(){
  $('tokenAction').onclick=async e=>{
   const b=e.target,msg=$('tokenMsg');b.disabled=true;
   try{const v=await api(act,{token:key});msg.textContent=v.message;b.hidden=true;history.replaceState(null,'',location.pathname);if(v.id&&byId(v.id))msg.insertAdjacentHTML('afterend','<button class="border" data-open="'+v.id+'">查看预言</button>')}
-  catch(err){msg.textContent=err.message||'请求未成功。';b.disabled=false}
+  catch(err){msg.textContent=I18n.international&&I18n.t(err.message)===err.message?'请求失败，请稍后再试。':err.message||'请求未成功。';b.disabled=false}
  }
 }
 async function loadCommunity(){
@@ -279,7 +279,7 @@ function match(d){
  if((page==='saved'&&!saved.has(d.id))||(topic!=='全部预言'&&d.topic!==topic))return false;
  if(t && (t==='未定年'?d.years:!d.years||Number(t)<d.years[0]||Number(t)>d.years[1]))return false;
  if(v('channel')&&s.channel!==v('channel')||v('result')&&status(d)!==v('result')||v('published')&&!s.published.startsWith(v('published'))||v('kind')&&v('kind')!==d.type||v('proof')&&v('proof')!==proof(s))return false;
- const hay=[profiles[s.author].alias,profiles[s.author].role,s.author,s.origin,s.document,s.channel,d.title,d.summary,d.topic,d.when,d.type,years(d),s.published].join(' ').toLowerCase();
+ const hay=[I18n.keywords(s.author,d.title,d.type,d.topic,s.channel),profiles[s.author].alias,profiles[s.author].role,s.author,s.origin,s.document,s.channel,d.title,d.summary,d.topic,d.when,d.type,years(d),s.published].join(' ').toLowerCase();
  return v('query').trim().toLowerCase().split(/\s+/).every(word=>hay.includes(word));
 }
 const keyDate=d=>S[d.source].published;
@@ -288,7 +288,7 @@ const tagStatus=d=>'<span class="status '+({'已实现':'good','到期未实现'
 function card(d){
  const s=S[d.source];
  return '<article class="card"><div class="meta">'+theme(d)+tagStatus(d)+mark(d.id)+'</div>'+
- '<div class="claim"><h2><button class="title" data-open="'+d.id+'">'+esc(d.title)+'</button></h2><p>'+esc(d.summary)+'</p></div>'+
+ '<div class="claim"><h2><button class="title" data-open="'+d.id+'">'+esc(d.title)+'</button></h2><p class="zhNote">'+esc(d.summary)+'</p><p class="intlNote">'+esc(d.type)+(d.deadline?' · 截止日期 '+esc(d.deadline):'')+'</p></div>'+
  '<div class="timing"><div><span>预测时间</span><strong>'+years(d)+'</strong></div><div><span>发布时间</span><time>'+date(s)+'</time></div></div>'+
  '<div class="byline"><div>'+authorTag(s)+'<span>'+esc(s.channel)+(s.indirect?' · 间接印证':'')+'</span></div>'+external(s.url,'原文')+'</div>'+cardActions(d)+'</article>';
 }
@@ -300,12 +300,12 @@ function timeline(rows){
   groups.get(k).push(d);
  }
  return [...groups.keys()].sort((a,b)=>byPub?b.localeCompare(a):a.localeCompare(b,'en')).map(k=>'<section class="period"><h2>'+esc(k)+' <small>'+groups.get(k).length+' 条</small></h2><div>'+groups.get(k).map(d=>{
- const s=S[d.source];return '<article class="event"><div>'+theme(d)+authorTag(s)+'<small>'+date(s)+' 发布</small>'+tagStatus(d)+'</div><button data-open="'+d.id+'">'+esc(d.title)+'</button><p>预测时间　'+years(d)+' · '+esc(d.when)+'</p></article>'}).join('')+'</div></section>').join('')
+ const s=S[d.source];return '<article class="event"><div>'+theme(d)+authorTag(s)+'<small>'+date(s)+' 发布</small>'+tagStatus(d)+'</div><button data-open="'+d.id+'">'+esc(d.title)+'</button><p>预测时间　'+years(d)+'<span class="zhNote"> · '+esc(d.when)+'</span></p></article>'}).join('')+'</div></section>').join('')
 }
 function sources(rows){
  let keys=unique(rows.map(d=>d.source));const by=k=>rows.filter(d=>d.source===k);
  if(!$('order').value)keys.sort((a,b)=>by(b).length-by(a).length||S[b].published.localeCompare(S[a].published));
- return '<div class="sources">'+keys.map(k=>{let s=S[k];return '<article><div class="meta"><small>'+esc(s.channel)+' · '+stamp(s)+'</small><small>'+proof(s)+'</small></div><h2>'+authorTag(s)+'</h2><p>'+esc(s.origin)+' · '+esc(s.document)+'</p><div>'+by(k).map(d=>'<button data-open="'+d.id+'"><b>'+years(d)+'</b>'+esc(d.title)+'</button>').join('')+'</div>'+external(s.url,'原始来源')+'</article>'}).join('')+'</div>';
+ return '<div class="sources">'+keys.map(k=>{let s=S[k];return '<article><div class="meta"><small>'+esc(s.channel)+' · '+stamp(s)+'</small><small>'+proof(s)+'</small></div><h2>'+authorTag(s)+'</h2><p data-original><span class="zhNote">'+esc(s.origin)+' · </span>'+esc(s.document)+'</p><div>'+by(k).map(d=>'<button data-open="'+d.id+'"><b>'+years(d)+'</b>'+esc(d.title)+'</button>').join('')+'</div>'+external(s.url,'原始来源')+'</article>'}).join('')+'</div>';
 }
 function render(){
  document.querySelectorAll('#resultQuick button').forEach(b=>b.classList.toggle('active',b.dataset.verdict===$('result').value));
@@ -350,17 +350,28 @@ function show(id){
  const d=byId(id);if(!d)return;active=id;
  const s=S[d.source],e=d.evidence;
  let others=unique([...(d.related||[]),...data.filter(x=>x.id!==id&&x.source===d.source).map(x=>x.id)]).map(byId).filter(Boolean);
- openModal('<div class="meta">'+theme(d)+tagStatus(d)+mark(id)+closeButton+'</div><h2 id="detailTitle">'+esc(d.title)+'</h2><p>'+esc(d.summary)+'</p>'+
- '<div class="detailDates"><div>资料发布<strong>'+stamp(s)+'</strong>'+(s.spoken?'发言于 '+esc(s.spoken):'')+'</div><div>预测时间<strong>'+years(d)+'</strong>'+esc(d.when)+'</div></div>'+
+ openModal('<div class="meta">'+theme(d)+tagStatus(d)+mark(id)+closeButton+'</div><h2 id="detailTitle">'+esc(d.title)+'</h2><p class="zhNote">'+esc(d.summary)+'</p>'+
+ '<div class="detailDates"><div>资料发布<strong>'+stamp(s)+'</strong>'+(s.spoken?'发言于 '+esc(s.spoken):'')+'</div><div>预测时间<strong>'+years(d)+'</strong><span class="zhNote">'+esc(d.when)+'</span>'+(d.deadline?'<span class="intlNote">截止日期 '+esc(d.deadline)+'</span>':'')+'</div></div>'+
  '<div class="authorStrip">'+authorTag(s)+'<span>'+recordText(s.author)+'</span></div>'+
- '<h3>原始来源</h3><div class="source"><b>'+esc(s.author)+'</b> · '+esc(s.origin)+'<p>'+esc(s.document)+'</p><div class="sourceLinks">'+external(s.url,'查看原文')+(s.support?external(s.support,s.indirect?'核对旁证':'补充出处'):'')+'</div></div>'+
- '<p class="fine">'+esc(s.channel)+' · '+proof(s)+' · '+esc(d.type)+'</p><p>'+esc(d.locate)+' '+esc(s.note)+'</p>'+
- '<h3>核验依据</h3><p>'+esc(d.check)+'</p>'+(e?'<div class="evidence"><b>'+esc(e.date)+' · '+esc(e.verdict||'阶段观察')+'</b><p>'+esc(e.note)+'</p>'+external(e.url,e.label)+(e.extraUrl?external(e.extraUrl,e.extraLabel):'')+'</div>':'')+
+ '<h3>原始来源</h3><div class="source"><b>'+esc(s.author)+'</b><span class="zhNote" data-original> · '+esc(s.origin)+'</span><span class="intlNote"> · '+esc(s.channel)+'</span><p data-original>'+esc(s.document)+'</p><div class="sourceLinks">'+external(s.url,'查看原文')+(s.support?external(s.support,s.indirect?'核对旁证':'补充出处'):'')+'</div></div>'+
+ '<p class="fine">'+esc(s.channel)+' · '+proof(s)+' · '+esc(d.type)+'</p><p class="zhNote">'+esc(d.locate)+' '+esc(s.note)+'</p>'+
+ '<h3>核验依据</h3><p class="zhNote">'+esc(d.check)+'</p>'+
+ '<details class="intlNote note"><summary>编辑说明（简体中文）</summary><div lang="zh-CN" data-original><p>'+esc(d.summary)+'</p><p>'+esc(d.when)+'</p><p>'+esc(d.locate)+' '+esc(s.note)+'</p><p>'+esc(d.check)+'</p>'+(e?'<p>'+esc(e.note)+'</p>':'')+'</div></details>'+(e?'<div class="evidence"><b>'+esc(e.date)+' · '+esc(e.verdict||'阶段观察')+'</b><p class="zhNote">'+esc(e.note)+'</p><div class="zhNote">'+external(e.url,e.label)+(e.extraUrl?external(e.extraUrl,e.extraLabel):'')+'</div><div class="intlNote"><p>'+esc(e.note)+'</p>'+external(e.url,'核验证据')+(e.extraUrl?external(e.extraUrl,'补充证据'):'')+'</div>'+'</div>':'')+
  '<p class="fine">'+(scoring(d)?'计入个人成功率 · '+status(d):'本条暂不计入个人成功率')+'</p>'+interactive(d)+
  (others.length?'<h3>关联预言</h3>'+others.map(o=>'<button class="related" data-open="'+o.id+'">'+esc(o.title)+'</button>').join(''):'')+
  '<button class="border" id="copy">'+svg('copy')+'复制预言与出处</button><textarea id="manual" readonly hidden aria-label="可手动复制的文本"></textarea>')
 }
 function method(){
+ if(I18n.international){
+  active='';
+  openModal('<div class="meta"><span class="kicker">AI HORIZON</span>'+closeButton+'</div><h2 id="detailTitle">收录说明</h2>'+
+   '<h3>收录范围</h3><p>选录 AI 研究人员与科技企业负责人的公开发言。标题为编辑概述，原文以链接为准。</p>'+
+   '<h3>核验规则</h3><p>发布时间和预测目标分开显示。到期后需人工核验，未核验不算失败。</p>'+
+   '<h3>计分说明</h3><p>查看某位人物的全部收录发言。成功率 = 已实现 ÷（已实现 ＋ 到期未实现），按本站可判定的个人预测计算。</p>'+
+   '<p>部分实现、证据不足、概率预测、情景与机构资料不计分。少于 5 条计分样本时标注小样本。投票不影响核验结论。</p>'+
+   '<h3>资料与投票</h3><p>已选预言和日期沿用原始档案。离线投票与收藏保存在浏览器中。</p>');
+  return;
+ }
  active='';openModal('<div class="meta"><span class="kicker">METHODOLOGY</span>'+closeButton+'</div><h2 id="detailTitle">收录说明</h2>'+
  '<h3>谁可以入选</h3><p>重点收录大模型创始人、AI 研究者、技术负责人及科技企业决策者。机构与联合报告作为独立资料归档。每条记录需能定位到原始发言。</p>'+
  '<h3>每条说法都能追溯</h3><p>档案以公开可定位的发言为单位。中文内容是编辑摘要，保留概率、条件和不确定性。一个原帖可拆成多条预言。资料数按原文链接去重，排序默认采用编辑选编顺序。</p>'+
@@ -372,16 +383,24 @@ function method(){
  '<h3>更新与个人数据</h3><p>本版为 '+esc(asOf)+' 的人工选编快照。收录规模不能代表社会共识。收藏只保存在本浏览器，搜索框支持 / 快捷键。可在更多筛选中导出 CSV。</p>')
 }
 async function copy(){
- const d=byId(active),s=S[d.source];const value=[d.title,d.summary,'发布于 '+s.published+' · '+s.author,'预测时间 '+years(d)+'（'+d.when+'）',d.type+' · '+proof(s),s.url,s.support||''].join('\n').trim();
+ const d=byId(active),s=S[d.source];const tr=I18n.t;
+ const value=I18n.international?[tr(d.title),tr('发布时间')+' '+s.published+' · '+tr(s.author),tr('预测时间')+' '+tr(years(d)),tr(d.type)+' · '+tr(proof(s)),s.url,s.support||''].join('\n').trim():[tr(d.title),tr(d.summary),'发布于 '+s.published+' · '+s.author,'预测时间 '+years(d)+'（'+d.when+'）',d.type+' · '+proof(s),s.url,s.support||''].join('\n').trim();
  try{await navigator.clipboard.writeText(value);$('copy').textContent='已复制'}catch{$('manual').hidden=false;$('manual').value=value;$('manual').select();$('copy').textContent='已选中文本，请手动复制'}
 }
 function exportData(){
  if(!items.length)return toast('当前筛选没有可导出的内容');
  const rows=[['编号','预言','摘要','主题','性质','发布者','出处','渠道','发布日期','时刻','发言日','预测开始年','预测结束年','期限说明','原文','原文位置','来源核对','旁证','核验状态','核验口径','进展日期','进展','进展链接','补充证据','个人成功率','命中数','可判定数','本条计分','核验截止日']];
  for(const d of items){const s=S[d.source],e=d.evidence||{};rows.push([d.id,d.title,d.summary,d.topic,d.type,s.author,s.origin,s.channel,s.published,s.time,s.spoken,...(d.years||['','']),d.when,s.url,d.locate,proof(s),s.support,status(d),d.check,e.date,e.note,e.url,e.extraUrl,score(s.author).n?score(s.author).rate:"",score(s.author).hit,score(s.author).n,scoring(d)?"是":"否",endDate(d)])}
+ if(I18n.lang!=='zh-CN'){
+  for(const row of rows.slice(1))for(const i of [1,3,4,5,7,16,18])row[i]=I18n.t(row[i]);
+  if(I18n.international){
+   rows[0]='id,title,summary_zh,topic,type,speaker,source,channel,published,time,spoken,start_year,end_year,period_zh,url,location_zh,check,support,status,criteria_zh,evidence_date,evidence_zh,evidence_url,additional_url,rate,hits,decided,scored,deadline'.split(',');
+   for(const row of rows.slice(1))row[27]=row[27]==='是'?'1':'0';
+  }else rows[0]=rows[0].map(I18n.t);
+ }
  const quote=x=>{const v=String(x??'');return '"'+(/^\s*[=+\-@]/.test(v)?"'":'')+v.replaceAll('"','""')+'"'};
  const url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download='AI预言-'+asOf+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)
+ const a=document.createElement('a');a.href=url;a.download=(I18n.international?'AI-forecasts-':'AI预言-')+asOf+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
 dialog.addEventListener('close',()=>{if(dialog.open)return;if(/^#(claim|confirm|unsubscribe)\//.test(location.hash)&&live)history.replaceState(null,'',location.pathname+location.search);active='';document.body.classList.remove('locked')});
 document.addEventListener('click',e=>{

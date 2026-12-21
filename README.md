@@ -4,6 +4,12 @@
 
 [![每日采集和发布](https://github.com/hahawanga/ai-horizon/actions/workflows/pages.yml/badge.svg)](https://github.com/hahawanga/ai-horizon/actions/workflows/pages.yml)
 
+## 选择语言
+
+网站和离线版支持简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语、葡萄牙语。打开网页后，点击右上角带地球图标的 **Language** 切换。也可以通过带语言参数的链接访问，例如 [English](https://hahawanga.github.io/ai-horizon/?lang=en)、[日本語](https://hahawanga.github.io/ai-horizon/?lang=ja) 或 [Français](https://hahawanga.github.io/ai-horizon/?lang=fr)。外部原文和中文编辑详情保留原始文字。邮件正文使用中文。
+
+语言词表保存在 dist/i18n.js。无需联网翻译。使用 Node.js 和 Playwright 执行 `node tests/languages.cjs` 可核对翻译覆盖及窄屏布局。
+
 ## 每天自动更新
 
 GitHub Actions 计划于北京时间每天 08:17 执行，主分支更新或手动运行也会触发。公开站由 GitHub Pages 托管，无需自行维护服务器。采集 OpenAI、Google DeepMind、Sam Altman 和 Simon Willison 四个公开源，展示近 90 天的相关原文标题和链接。有预测措辞的文章优先。某个源暂时不可用时会显示状态，并尽量保留公开缓存中的近期链接。平台调度可能延迟，连续 60 天无仓库活动时需检查定时工作流是否被停用。
