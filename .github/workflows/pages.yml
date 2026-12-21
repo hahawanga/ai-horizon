@@ -45,7 +45,7 @@ jobs:
         run: |
           python daily.py --social-links
           python archive.py due
-          python -c "import json; from pathlib import Path; data=json.loads(Path('runtime/daily-public.json').read_text()); print('Public article links',len(data['items']),'possible forecasts',sum(x['forecast'] for x in data['items']))"
+          python -c "import json; from pathlib import Path; data=json.loads(Path('runtime/daily-public.json').read_text()); print('Cached source links',len(data['items']),'possible forecasts',sum(x['forecast'] for x in data['items']))"
           python -c "from pathlib import Path; assert {p.name for p in Path('dist').iterdir()} == {'daily.js','index.html','archive.js','app.js','i18n.js','mark.svg','style.css','eclipse.webp'}"
           python archive.py build --html dist/offline.html
           python -c "from pathlib import Path; html=Path('dist/offline.html').read_text(encoding='utf-8'); assert all(token in html for token in ['window.I18n =', 'ai:language', 'languageName', 'window.DAILY=', 'window.ARCHIVE'])"

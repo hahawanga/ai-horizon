@@ -29,6 +29,14 @@ class DiscoveryTests(unittest.TestCase):
         row=d.parse_digest(page.encode(),CONF['Winter Research'])[0]
         self.assertEqual(row['published'],'2026-12-17')
         self.assertNotIn('SECRET',str(row))
+        self.assertIn('20:46 UTC',row['document'])
+
+    def test_post_diversity(self):
+        rows=[dict(url='https://x.com/'+u+'/status/'+str(int(ID)+i),forecast=False)
+              for i,u in enumerate(['sama','gdb','gdb','gdb'])]
+        self.assertEqual(daily.diverse_posts(rows,2),[rows[-1],rows[0]])
+        rows[1]['forecast']=True
+        self.assertEqual(daily.diverse_posts(rows,1),[rows[1]])
         with self.assertRaises(ValueError):
             d.parse_digest(b'<html>login</html>',CONF['Winter Research'])
 
@@ -70,10 +78,10 @@ class DiscoveryTests(unittest.TestCase):
                 item=result['items'][0]
                 self.assertEqual((item['url'],item['related'],item['forecast']),(BLOG,POST,True))
                 self.assertEqual(item['via'],['Winter Research','XWorkMind'])
-                daily.publish_feeds(p)
-                self.assertNotIn('Elad Gil',(p/'daily.js').read_text())
                 with patch('sync_pages.dt.datetime',wraps=dt.datetime) as clock:
                     clock.now.return_value=dt.datetime(2026,12,21,1,tzinfo=daily.ZONE)
+                    daily.publish_feeds(p)
+                    self.assertNotIn('Elad Gil',(p/'daily.js').read_text())
                     self.assertEqual(sync_pages.parse((p/'daily-v2.js').read_bytes()),result)
                     for key,value in [('related','https://evil.test'),('via',['unknown']),('url','https://evil.test')]:
                         bad=dict(result,items=[dict(item,**{key:value})])

@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import archive
 from collectors import canonical, fetch
-from discovery import AGG, BLOGS, SITES, CROSSPOSTS, post_link
+from discovery import AGG, BLOGS, SITES, CROSSPOSTS, post_link, post_label
 
 ZONE = dt.timezone(dt.timedelta(hours=8))
 PUBLIC = {**BLOGS, **SITES,'OpenAI':{'openai.com','www.openai.com'},
@@ -38,6 +38,8 @@ def public_link(row, source, day):
         elif urlsplit(url).hostname not in PUBLIC[source]:
             return None
         title=' '.join(row['document'].split())[:200]
+        if post and title.endswith(' · X'):
+            title=post_label(post)
         if not title or any(c in title for c in '<>'):
             return None
         if not post and source!='Latent Space' and not AI.search(title):
@@ -53,7 +55,7 @@ def public_link(row, source, day):
     except (TypeError,ValueError,AttributeError,KeyError):
         return None
 
-def combine(items,origins):
+def combine(items):
     # Cache each discovery separately, merge only for publication and filtering.
     group={v:k for k,v in CROSSPOSTS.items()}
     merged={}
@@ -65,15 +67,23 @@ def combine(items,origins):
         best=max(versions,key=lambda i:(i['url']==key and key in CROSSPOSTS,
                                          i['forecast'],len(i['title'])))
         row=best.copy()
-        if key in CROSSPOSTS and 'Elad Gil' in origins:
-            row['url']=key
+        if key in CROSSPOSTS and row['url']==key:
             row['related']=CROSSPOSTS[key]
-            # This exact cross-publication was checked against the author blog.
-            row.update(origin='Elad Gil',published='2026-12-17',title='AI 10X in 2027',forecast=True)
         via=sorted({v['origin'] for v in versions}-{row['origin']})
         if via:row['via']=via
         result.append(row)
     return sorted(result,key=lambda i:(i['forecast'],i['published']),reverse=True)
+
+def diverse_posts(posts,limit=10):
+    # Keep forecast headlines first. Within a priority group rotate through authors.
+    counts={}
+    ranked=[]
+    for item in sorted(posts,key=lambda r:int(r['url'].rsplit('/',1)[1]),reverse=True):
+        key=(item['forecast'],item['url'].split('/')[3])
+        occurrence=counts.get(key,0)
+        counts[key]=occurrence+1
+        ranked.append((not item['forecast'],occurrence,item))
+    return [x[2] for x in sorted(ranked,key=lambda x:x[:2])[:limit]]
 
 def recover(path):
     if path.is_file():
@@ -163,7 +173,7 @@ def refresh(db, feeds, folder, history, now=None, getter=fetch, wait=time.sleep,
         posts=[x for x in current if post_link(x['url'])]
         articles=[x for x in current if not post_link(x['url'])]
         out.extend(articles[:10])
-        out.extend(posts[:10])
+        out.extend(diverse_posts(posts))
     stamp=now.isoformat(timespec='minutes')
     result={'checked':stamp,'lastSuccess':stamp if success else old.get('lastSuccess',''),
             'sources':status,'items':sorted(out,key=lambda r:(r['forecast'],r['published']),reverse=True)}
@@ -172,9 +182,10 @@ def refresh(db, feeds, folder, history, now=None, getter=fetch, wait=time.sleep,
     if social and success:
         from social_links import append_social
         append_social(result,feeds,day)
-    result['items']=combine(result['items'],{s['origin'] for s in result['sources']})
+    result['items']=combine(result['items'])
     archive.write(folder/'daily.js','window.DAILY='+archive.dump(result).replace('<',r'\u003c')+';\n')
-    print('Public feeds:',success,'/',len(status),'items:',len(out),'new candidates:',new_count)
+    print('Public feeds:',success,'/',len(status),'published:',len(result['items']),
+          'forecast leads:',sum(i['forecast'] for i in result['items']),'new candidates:',new_count)
     if len(status)>success:
         print('::warning::Some feeds unavailable. Recent cached links retained where possible.')
     return result
@@ -186,6 +197,9 @@ def publish_feeds(folder):
     path=folder/'daily.js'
     raw=path.read_text('utf8')
     data=json.loads(raw.removeprefix('window.DAILY=').strip().removesuffix(';'))
+    if any(s['ok'] for s in data['sources']):
+        from sync_pages import parse
+        parse(raw.encode('utf8'))
     archive.write(folder/'daily-v2.js',raw)
     legacy={'OpenAI','Google DeepMind','Sam Altman','Simon Willison','X','Reddit'}
     data['sources']=[s for s in data['sources'] if s['origin'] in legacy]

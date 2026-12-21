@@ -41,16 +41,21 @@ def post_link(url):
         return None
     return f'https://x.com/{user}/status/{post}'
 
+def timestamp(link):
+    # UTC from the X Snowflake ID, independent of the date of the digest.
+    ms=(int(link.rsplit('/',1)[1])>>22)+1288834974657
+    return dt.datetime.fromtimestamp(ms/1000,dt.timezone.utc)
+
+def post_label(link):
+    return '@'+link.split('/')[3]+' · X · '+timestamp(link).strftime('%H:%M UTC')
+
 def post_record(url, conf, title=''):
     link=post_link(url)
     if not link:
         return None
-    who,_,post=link.split('/')[-3:]
-    # X Snowflake timestamp. Do not use the date of the digest or a relative time label.
-    ms=(int(post)>>22)+1288834974657
-    stamp=dt.datetime.fromtimestamp(ms/1000,dt.timezone.utc).isoformat()
-    text='@'+who+' · '+(title if title else 'X')
-    return record(link,'@'+who,stamp,text,'',conf)
+    who=link.split('/')[3]
+    text='@'+who+' · '+title if title else post_label(link)
+    return record(link,'@'+who,timestamp(link).isoformat(),text,'',conf)
 
 class DigestLinks(HTMLParser):
     """Keep only public anchors. XWorkMind pairs the heading and next profile in each card."""
