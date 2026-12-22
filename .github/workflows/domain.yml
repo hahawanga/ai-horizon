@@ -1,0 +1,36 @@
+name: Domain availability
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/domain.yml']
+
+permissions: {}
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check DNS, certificate, redirect and archive
+        run: |
+          python3 - <<'PY'
+          import http.client, socket, ssl
+          root = "aidoomsday.life"
+          for host in (root, "www." + root):
+              try:
+                  print("Probe DNS", host, socket.gethostbyname_ex(host)[2])
+                  con = http.client.HTTPSConnection(host, timeout=15, context=ssl.create_default_context())
+                  con.connect()
+                  print("Probe TLS", host, con.sock.getpeercert()['notAfter'])
+                  con.request("GET", "/")
+                  resp = con.getresponse()
+                  body = resp.read(2000000).decode("utf8", "replace")
+                  print("Probe HTTPS", host, resp.status,
+                        "canonical", resp.getheader("Location") in ("https://" + root + "/", "https://" + root),
+                        "pending", "Pending site registration" in body,
+                        "archive", "AI Horizon" in body or "AI末日预言录" in body,
+                        "footer", "beian.miit.gov.cn" in body)
+                  con.close()
+              except Exception as exc:
+                  print("Probe unavailable", host, type(exc).__name__)
+          PY
